@@ -1,0 +1,39 @@
+# Contrôles qualité à chaque push et pull request : types, lint, build, liens, accessibilité, Lighthouse.
+name: Qualité
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Types (astro check)
+        run: npm run check
+      - name: Lint
+        run: npm run lint
+      - name: Format
+        run: npx prettier --check .
+      - name: Build
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npx playwright install --with-deps chromium
+      - name: Tableau de synthèse en PDF
+        run: npm run pdf
+      - name: Liens internes
+        run: npm run test:liens
+      - name: Accessibilité (axe-core, WCAG 2.2 AA)
+        run: npm run test:a11y
+      - name: Lighthouse (seuil 95 sur les 4 scores)
+        run: npx --yes @lhci/cli@0.15.1 autorun

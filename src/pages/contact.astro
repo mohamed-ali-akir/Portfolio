@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import EmailProtege from "../components/EmailProtege.astro";
+import { profil } from "../data/profil";
+---
+
+<Base
+  titre="Contact"
+  description="Contacter Mohamed-Ali Akir, étudiant en BTS SIO SLAM, pour un stage ou une alternance en développement."
+>
+  <section class="conteneur max-w-3xl py-14">
+    <p class="surtitre">Contact</p>
+    <h1 class="mt-2 text-4xl">Me contacter</h1>
+    <p class="mt-4 text-lg text-doux">{profil.recherche}</p>
+    <ul class="mt-10 space-y-4">
+      <li class="carte p-5">
+        <p class="text-sm text-doux">E-mail</p>
+        <p class="mt-1 text-lg font-semibold">
+          <EmailProtege />
+        </p>
+      </li>
+      <li class="carte p-5">
+        <p class="text-sm text-doux">LinkedIn</p>
+        <p class="mt-1 text-lg font-semibold">
+          <a href={profil.linkedin} rel="noopener noreferrer">
+            linkedin.com/in/mohamed-ali-akir
+          </a>
+        </p>
+      </li>
+      <li class="carte p-5">
+        <p class="text-sm text-doux">GitHub</p>
+        <p class="mt-1 text-lg font-semibold">
+          <a href={profil.github} rel="noopener noreferrer">
+            github.com/mohamed-ali-akir
+          </a>
+        </p>
+      </li>
+      <li class="carte p-5">
+        <p class="text-sm text-doux">Localisation</p>
+        <p class="mt-1 text-lg font-semibold">{profil.ville}</p>
+      </li>
+    </ul>
+  </section>
+</Base>

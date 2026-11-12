@@ -1,0 +1,112 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import CarteProjet from "../../components/CarteProjet.astro";
+import { blocs, competences } from "../../data/competences";
+
+const projets = (await getCollection("projets")).sort((a, b) => a.data.ordre - b.data.ordre);
+const technos = [...new Set(projets.flatMap((p) => p.data.stack))].sort((a, b) => a.localeCompare(b, "fr"));
+const utilisees = new Set(projets.flatMap((p) => p.data.competences.map((c) => c.code)));
+---
+
+<Base
+  titre="Projets"
+  description="Projets de Mohamed-Ali Akir : applications web Laravel, React, Python, WPF et Electron, filtrables par compétence du BTS SIO."
+>
+  <section class="conteneur py-14">
+    <p class="surtitre">Réalisations</p>
+    <h1 class="mt-2 text-4xl">Projets</h1>
+    <p class="mt-4 max-w-2xl text-doux">
+      {projets.length} projets publics, avec leur code sur GitHub. Filtre-les par bloc, par compétence du référentiel ou
+      par technologie.
+    </p>
+
+    <form id="filtres" class="carte mt-8 grid gap-4 p-4 sm:grid-cols-3" aria-label="Filtrer les projets">
+      <label class="flex min-w-0 flex-col gap-1 text-sm font-semibold">
+        Bloc
+        <select name="bloc" class="w-full min-w-0 rounded-lg border border-bordure bg-fond p-2 font-normal">
+          <option value="">Tous les blocs</option>
+          {blocs.map((b) => (
+            <option value={b.id}>{b.court}</option>
+          ))}
+        </select>
+      </label>
+      <label class="flex min-w-0 flex-col gap-1 text-sm font-semibold">
+        Compétence
+        <select name="competence" class="w-full min-w-0 rounded-lg border border-bordure bg-fond p-2 font-normal">
+          <option value="">Toutes les compétences</option>
+          {competences
+            .filter((c) => utilisees.has(c.code))
+            .map((c) => (
+              <option value={c.code}>
+                {c.code} · {c.libelle.length > 60 ? `${c.libelle.slice(0, 57)}…` : c.libelle}
+              </option>
+            ))}
+        </select>
+      </label>
+      <label class="flex min-w-0 flex-col gap-1 text-sm font-semibold">
+        Technologie
+        <select name="techno" class="w-full min-w-0 rounded-lg border border-bordure bg-fond p-2 font-normal">
+          <option value="">Toutes les technologies</option>
+          {technos.map((t) => (
+            <option value={t}>{t}</option>
+          ))}
+        </select>
+      </label>
+    </form>
+    <p id="resultat-filtres" class="mt-4 text-sm text-doux" role="status" aria-live="polite"></p>
+
+    <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="liste-projets">
+      {projets.map((p) => (
+        <li class="flex" data-element-liste>
+          <CarteProjet projet={p} titreNiveau="h2" />
+        </li>
+      ))}
+    </ul>
+    <p id="aucun-projet" class="mt-6 hidden text-doux">
+      Aucun projet ne correspond à ces filtres.
+    </p>
+  </section>
+</Base>
+
+<script>
+  // Filtres en TypeScript pur. Sans JavaScript, tous les projets restent visibles.
+  const formulaire = document.querySelector<HTMLFormElement>("#filtres")!;
+  const elements = [...document.querySelectorAll<HTMLElement>("[data-element-liste]")];
+  const statut = document.querySelector("#resultat-filtres")!;
+  const aucun = document.querySelector("#aucun-projet")!;
+  const champs = ["bloc", "competence", "techno"] as const;
+  const select = (nom: string) => formulaire.elements.namedItem(nom) as HTMLSelectElement;
+
+  // Les filtres sont lus depuis l'URL (ex. ?competence=B3.1) pour pouvoir partager un lien filtré.
+  const params = new URLSearchParams(location.search);
+  for (const nom of champs) {
+    const valeur = params.get(nom);
+    if (valeur && [...select(nom).options].some((o) => o.value === valeur)) select(nom).value = valeur;
+  }
+
+  function appliquer() {
+    const [bloc, competence, techno] = champs.map((n) => select(n).value);
+    let visibles = 0;
+    for (const li of elements) {
+      const carte = li.querySelector<HTMLElement>("[data-projet]")!;
+      const ok =
+        (!bloc || carte.dataset["blocs"]!.split(" ").includes(bloc)) &&
+        (!competence || carte.dataset["competences"]!.split(" ").includes(competence)) &&
+        (!techno || carte.dataset["technos"]!.split("|").includes(techno));
+      li.hidden = !ok;
+      if (ok) visibles++;
+    }
+    statut.textContent = `${visibles} projet${visibles > 1 ? "s" : ""} affiché${visibles > 1 ? "s" : ""} sur ${elements.length}.`;
+    aucun.classList.toggle("hidden", visibles > 0);
+    const url = new URL(location.href);
+    champs.forEach((n, i) => {
+      const v = [bloc, competence, techno][i];
+      if (v) url.searchParams.set(n, v);
+      else url.searchParams.delete(n);
+    });
+    history.replaceState(null, "", url);
+  }
+  formulaire.addEventListener("change", appliquer);
+  appliquer();
+</script>

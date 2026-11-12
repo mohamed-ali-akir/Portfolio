@@ -1,0 +1,31 @@
+---
+// Galerie de captures : chaque vignette ouvre l'image en grand (lien simple, accessible sans JS).
+import { Image, getImage } from "astro:assets";
+interface Props {
+  captures: { src: ImageMetadata; alt: string }[];
+}
+const { captures } = Astro.props;
+const grandes = await Promise.all(
+  captures.map((c) => getImage({ src: c.src, format: "webp", width: Math.min(c.src.width, 1600) })),
+);
+---
+
+<ul class="grid gap-4 sm:grid-cols-2">
+  {captures.map((c, i) => (
+    <li class:list={[i === 0 && captures.length > 1 && "sm:col-span-2"]}>
+      <figure class="carte overflow-hidden">
+        <a href={grandes[i]?.src} class="block bg-surface-2" aria-label={`Agrandir : ${c.alt}`}>
+          <Image
+            src={c.src}
+            alt={c.alt}
+            width={i === 0 ? 1100 : 560}
+            widths={i === 0 ? [560, 1100] : [400, 560]}
+            sizes={i === 0 ? "(min-width: 1152px) 1100px, 100vw" : "(min-width: 640px) 50vw, 100vw"}
+            class="max-h-[34rem] w-full object-contain"
+          />
+        </a>
+        <figcaption class="border-t border-bordure px-4 py-2.5 text-sm text-doux">{c.alt}</figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>

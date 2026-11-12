@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import GrilleCompetences from "../../components/GrilleCompetences.astro";
+import { competences } from "../../data/competences";
+import { grille, nombrePreuves } from "../../lib/preuves";
+const cases = await grille();
+const sansPreuve = competences.filter((c) => nombrePreuves(cases[c.code]) === 0);
+---
+
+<Base
+  titre="Compétences"
+  description="Grille des 14 compétences du BTS SIO SLAM reliées aux projets et aux stages de Mohamed-Ali Akir, avec le tableau de synthèse en PDF."
+>
+  <section class="conteneur py-14">
+    <p class="surtitre">Référentiel BTS SIO · option SLAM</p>
+    <h1 class="mt-2 text-4xl">Compétences</h1>
+    <p class="mt-4 max-w-3xl text-doux">
+      Chaque case remplie relie une compétence à la réalisation qui la prouve, avec une phrase d'explication. Clique sur
+      une case pour ouvrir la preuve.
+    </p>
+    {sansPreuve.length > 0 && (
+      <p class="mt-3 max-w-3xl text-doux">
+        Encore sans preuve : {sansPreuve.map((c) => c.code).join(", ")}. Ces compétences sont prévues pendant le stage
+        de 2e année.
+      </p>
+    )}
+    <div class="mt-6 flex flex-wrap items-center gap-4">
+      <a href="/documents/tableau-de-synthese.pdf" class="bouton bouton-principal" download>
+        Télécharger le tableau de synthèse (PDF)
+      </a>
+      <p class="text-sm text-doux">
+        <span aria-hidden="true">●</span> preuve · <span aria-hidden="true">◌</span> prévue · case vide : non mobilisée
+      </p>
+    </div>
+    <div class="mt-8">
+      <GrilleCompetences />
+    </div>
+  </section>
+</Base>

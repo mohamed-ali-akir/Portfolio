@@ -1,0 +1,107 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import EmailProtege from "../components/EmailProtege.astro";
+import Texte from "../components/Texte.astro";
+import { profil } from "../data/profil";
+const stages = (await getCollection("stages")).sort((a, b) => b.data.ordre - a.data.ordre);
+const projets = (await getCollection("projets"))
+  .filter((p) => p.data.phare)
+  .sort((a, b) => a.data.ordre - b.data.ordre);
+---
+
+<Base titre="CV" description="CV de Mohamed-Ali Akir, développeur full stack PHP / Laravel en BTS SIO option SLAM.">
+  <section class="conteneur max-w-4xl py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="surtitre">Curriculum vitæ</p>
+        <h1 class="mt-2 text-4xl">{profil.nom}</h1>
+        <p class="mt-2 text-lg text-accent">Stagiaire développeur full stack · PHP / Laravel</p>
+      </div>
+      <a href={profil.cvPdf} class="bouton bouton-principal" download>
+        Télécharger le CV (PDF)
+      </a>
+    </div>
+    <p class="mt-4 text-sm text-doux">
+      {profil.ville} · <EmailProtege /> ·{" "}
+      <a href={profil.github} rel="noopener noreferrer">
+        GitHub
+      </a>{" "}
+      ·{" "}
+      <a href={profil.linkedin} rel="noopener noreferrer">
+        LinkedIn
+      </a>
+    </p>
+    <p class="mt-6 border-l-4 border-accent pl-4">{profil.accroche}</p>
+
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Expérience</h2>
+    <ul class="mt-6 space-y-6">
+      {stages.map((s) => (
+        <li>
+          <div class="flex flex-wrap justify-between gap-2">
+            <h3 class="font-semibold">
+              <Texte texte={s.data.poste} /> · {s.data.entreprise}
+            </h3>
+            <span class="text-sm text-doux">{s.data.periode}</span>
+          </div>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+            {s.data.missions.map((m) => (
+              <li>
+                <Texte texte={m} />
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+      {profil.experiencesHorsInformatique.map((e) => (
+        <li>
+          <div class="flex flex-wrap justify-between gap-2">
+            <h3 class="font-semibold">
+              {e.poste} · {e.entreprise}
+            </h3>
+            <span class="text-sm text-doux">{e.periode}</span>
+          </div>
+          <p class="mt-2 text-sm">{e.detail}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Projets</h2>
+    <ul class="mt-6 space-y-4">
+      {projets.map((p) => (
+        <li>
+          <h3 class="font-semibold">
+            <a href={`/projets/${p.id}`}>{p.data.titre}</a>{" "}
+            <span class="font-normal text-doux">· {p.data.stack.slice(0, 4).join(", ")}</span>
+          </h3>
+          <p class="mt-1 text-sm">{p.data.resume}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Compétences techniques</h2>
+    <dl class="mt-6 space-y-3 text-sm">
+      {Object.entries(profil.competencesTechniques).map(([c, l]) => (
+        <div class="sm:flex sm:gap-4">
+          <dt class="w-40 shrink-0 font-semibold">{c}</dt>
+          <dd>{l.join(" · ")}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Formation</h2>
+    <ul class="mt-6 space-y-2 text-sm">
+      {profil.formation.map((f) => (
+        <li class="flex flex-wrap justify-between gap-2">
+          <span>
+            <strong>{f.diplome}</strong> · {f.etablissement}
+          </span>
+          <span class="text-doux">{f.periode}</span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Langues</h2>
+    <p class="mt-6 text-sm">{profil.langues.map((l) => `${l.langue} ${l.niveau}`).join(" · ")}</p>
+  </section>
+</Base>
