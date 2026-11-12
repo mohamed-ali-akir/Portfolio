@@ -1,0 +1,240 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Galerie from "../../components/Galerie.astro";
+import BadgeTechno from "../../components/BadgeTechno.astro";
+import BadgeCompetence from "../../components/BadgeCompetence.astro";
+import Texte from "../../components/Texte.astro";
+import { competence } from "../../data/competences";
+import { infosDepot } from "../../lib/github";
+import { dateFr } from "../../lib/texte";
+
+export async function getStaticPaths() {
+  const projets = (await getCollection("projets")).sort((a, b) => a.data.ordre - b.data.ordre);
+  return projets.map((projet, i) => ({
+    params: { id: projet.id },
+    props: { projet, precedent: projets[i - 1], suivant: projets[i + 1] },
+  }));
+}
+interface Props {
+  projet: CollectionEntry<"projets">;
+  precedent: CollectionEntry<"projets"> | undefined;
+  suivant: CollectionEntry<"projets"> | undefined;
+}
+const { projet, precedent, suivant } = Astro.props;
+const d = projet.data;
+const github = d.depot ? await infosDepot(d.depot) : null;
+const apercuVideo = d.video ? await getImage({ src: d.video.apercu, format: "webp", width: 1100 }) : null;
+const liens = [
+  d.liens.demo && { href: d.liens.demo, label: "Essayer la démo", principal: true },
+  d.liens.site && { href: d.liens.site, label: "Voir le site", principal: true },
+  d.liens.telechargement && { href: d.liens.telechargement, label: "Télécharger", principal: !d.liens.demo },
+  d.liens.code && { href: d.liens.code, label: "Code sur GitHub", principal: false },
+  d.liens.fluxRss && { href: d.liens.fluxRss, label: "Flux RSS", principal: false },
+].filter((l): l is { href: string; label: string; principal: boolean } => Boolean(l));
+const sections = [
+  { titre: "Choix techniques", items: d.choixTechniques },
+  { titre: "Sécurité", items: d.securite },
+  { titre: "Tests et qualité", items: d.qualite },
+].filter((s) => s.items.length > 0);
+---
+
+<Base titre={d.titre} description={d.resume}>
+  <article class="conteneur py-14">
+    <nav aria-label="Fil d'Ariane" class="text-sm text-doux">
+      <ol class="flex gap-2">
+        <li>
+          <a href="/projets">Projets</a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{d.titre}</li>
+      </ol>
+    </nav>
+    <header class="mt-6 max-w-3xl">
+      <p class="surtitre">{d.type}</p>
+      <h1 class="mt-2 text-4xl">{d.titre}</h1>
+      <p class="mt-4 text-lg text-doux">{d.resume}</p>
+      {liens.length > 0 && (
+        <ul class="mt-6 flex flex-wrap gap-3">
+          {liens.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                rel="noopener noreferrer"
+                class:list={["bouton", l.principal ? "bouton-principal" : "bouton-secondaire"]}
+              >
+                {l.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_18rem]">
+      <div class="min-w-0 space-y-12">
+        {d.besoin && (
+          <section aria-labelledby="besoin">
+            <h2 id="besoin" class="text-2xl">
+              Le besoin
+            </h2>
+            <p class="mt-3">{d.besoin}</p>
+          </section>
+        )}
+        <section aria-labelledby="fonctionnalites">
+          <h2 id="fonctionnalites" class="text-2xl">
+            Ce que fait l'application
+          </h2>
+          <ul class="mt-4 space-y-2">
+            {d.fonctionnalites.map((f) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {(d.captures.length > 0 || d.video) && (
+          <section aria-labelledby="captures">
+            <h2 id="captures" class="text-2xl">
+              {d.video ? "Démonstration" : "Captures d'écran"}
+            </h2>
+            <div class="mt-4">
+              {d.video && (
+                <figure class="carte overflow-hidden">
+                  <video
+                    controls
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster={apercuVideo?.src}
+                    class="w-full bg-surface-2"
+                    aria-label={d.video.alt}
+                  >
+                    <source src={d.video.webm} type="video/webm" />
+                    <source src={d.video.mp4} type="video/mp4" />
+                  </video>
+                  <figcaption class="border-t border-bordure px-4 py-2.5 text-sm text-doux">{d.video.alt}</figcaption>
+                </figure>
+              )}
+              {d.captures.length > 0 && <Galerie captures={d.captures} />}
+            </div>
+          </section>
+        )}
+        {sections.map((s, i) => (
+          <section aria-labelledby={`section-${i}`}>
+            <h2 id={`section-${i}`} class="text-2xl">
+              {s.titre}
+            </h2>
+            <ul class="mt-4 space-y-2">
+              {s.items.map((t) => (
+                <li class="flex gap-3">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <section aria-labelledby="competences">
+          <h2 id="competences" class="text-2xl">
+            Compétences du référentiel mobilisées
+          </h2>
+          <ul class="mt-4 divide-y divide-bordure rounded-xl border border-bordure bg-surface">
+            {d.competences.map((c) => (
+              <li class="flex flex-col gap-1 p-4 sm:flex-row sm:gap-4">
+                <span class="shrink-0">
+                  <BadgeCompetence code={c.code} />
+                </span>
+                <span>
+                  <span class="font-semibold">{competence(c.code).libelle}.</span>{" "}
+                  <span class="text-doux">{c.preuve}.</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="appris">
+          <h2 id="appris" class="text-2xl">
+            Ce que j'ai appris
+          </h2>
+          <p class="mt-3">
+            <Texte texte={d.appris} />
+          </p>
+        </section>
+      </div>
+
+      <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Fiche technique">
+        <div class="carte p-5">
+          <h2 class="text-sm font-semibold tracking-wide text-doux uppercase">Stack</h2>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {d.stack.map((t) => (
+              <li>
+                <BadgeTechno nom={t} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        {github && (
+          <div class="carte p-5 text-sm">
+            <h2 class="text-sm font-semibold tracking-wide text-doux uppercase">Sur GitHub</h2>
+            <dl class="mt-3 space-y-2">
+              <div>
+                <dt class="text-doux">Langages principaux</dt>
+                <dd>{github.langages.join(", ")}</dd>
+              </div>
+              <div>
+                <dt class="text-doux">Dernière mise à jour</dt>
+                <dd>
+                  <time datetime={github.dernierPush.toISOString()}>{dateFr(github.dernierPush)}</time>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        )}
+      </aside>
+    </div>
+
+    <nav aria-label="Autres projets" class="mt-16 grid gap-4 border-t border-bordure pt-8 sm:grid-cols-2">
+      {precedent ? (
+        <a href={`/projets/${precedent.id}`} class="carte p-4 no-underline hover:border-accent">
+          <span class="block text-sm text-doux">← Projet précédent</span>
+          <span class="font-semibold text-texte">{precedent.data.titre}</span>
+        </a>
+      ) : (
+        <span></span>
+      )}
+      {suivant && (
+        <a href={`/projets/${suivant.id}`} class="carte p-4 text-right no-underline hover:border-accent">
+          <span class="block text-sm text-doux">Projet suivant →</span>
+          <span class="font-semibold text-texte">{suivant.data.titre}</span>
+        </a>
+      )}
+    </nav>
+  </article>
+</Base>
+
+<style is:global>
+  @media print {
+    header.sticky,
+    footer,
+    nav[aria-label="Autres projets"],
+    .bascule-theme,
+    video {
+      display: none !important;
+    }
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .carte {
+      break-inside: avoid;
+    }
+    a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.8em;
+    }
+  }
+</style>

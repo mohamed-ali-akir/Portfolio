@@ -1,0 +1,10 @@
+---
+// Affiche un texte en mettant en évidence les « [À COMPLÉTER : ...] ».
+import { segments } from "../lib/texte";
+interface Props {
+  texte: string;
+}
+const { texte } = Astro.props;
+---
+
+{segments(texte).map((s) => (s.aCompleter ? <mark class="a-completer">{s.texte}</mark> : s.texte))}

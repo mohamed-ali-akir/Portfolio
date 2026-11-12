@@ -1,0 +1,61 @@
+---
+// Page utilisée uniquement pour fabriquer le PDF du tableau de synthèse (npm run pdf).
+import Base from "../../layouts/Base.astro";
+import GrilleCompetences from "../../components/GrilleCompetences.astro";
+import { profil } from "../../data/profil";
+import { dateFr } from "../../lib/texte";
+---
+
+<Base titre="Tableau de synthèse" description="Version imprimable du tableau de synthèse." impression>
+  <div class="p-6">
+    <h1 class="text-2xl">Tableau de synthèse des réalisations · BTS SIO option SLAM</h1>
+    <p class="mt-1 text-sm">
+      {profil.nom} · {profil.formation[0].etablissement} · {profil.formation[0].periode} · mis à jour le{" "}
+      {dateFr(new Date())}
+    </p>
+    <p class="mt-1 text-sm">Version en ligne et preuves : https://mohamed-ali-akir.github.io/competences</p>
+    <div class="mt-4">
+      <GrilleCompetences impression />
+    </div>
+  </div>
+</Base>
+<style is:global>
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .grille-impression table {
+    table-layout: fixed;
+    width: 100%;
+  }
+  .grille-impression th,
+  .grille-impression td {
+    font-size: 6.8pt !important;
+    line-height: 1.2;
+    padding: 3px 4px !important;
+  }
+  .grille-impression thead th:first-child {
+    width: 16%;
+  }
+  .grille-impression .text-sm,
+  .grille-impression .text-xs {
+    font-size: 6.5pt !important;
+  }
+  .grille-impression tbody {
+    break-inside: avoid;
+  }
+  .grille-impression .mt-1 {
+    margin-top: 1px !important;
+  }
+  .sticky {
+    position: static !important;
+  }
+  tr {
+    break-inside: avoid;
+  }
+</style>

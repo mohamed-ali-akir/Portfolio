@@ -1,0 +1,65 @@
+---
+titre: StagePilot
+ordre: 1
+phare: true
+type: Projet personnel réalisé en BTS SIO SLAM
+resume: Application web qui automatise la recherche de stage d'un étudiant, de la recherche d'entreprises jusqu'au suivi des réponses.
+besoin: Envoyer des dizaines de candidatures personnalisées et honnêtes sans y passer ses soirées, puis suivre les réponses sans rien oublier.
+fonctionnalites:
+  - "Recherche des entreprises du secteur dans un rayon donné (API publique recherche-entreprises.api.gouv.fr, filtrée par codes NAF), de leur site et de leur e-mail"
+  - "Accroche personnalisée par entreprise, accompagnée d'un extrait copié du site que l'application retrouve elle-même, et de règles d'honnêteté"
+  - "Validation humaine de chaque accroche, puis envoi depuis Gmail : 20 par jour au maximum, 1 à 3 minutes d'écart, jamais le week-end, une seule relance à 7 jours"
+  - "Lecture des réponses en IMAP (lecture seule), tri des réponses automatiques et des adresses invalides, brouillon de réponse préparé dans Gmail"
+  - "Suivi des candidatures en colonnes par glisser-déposer et statistiques en SVG (module Vue 3)"
+  - "API REST versionnée /api/v1 (Sanctum) : pagination, droits par Policy, limite de 60 requêtes par minute"
+stack: [Laravel 13, Livewire 4, Flux UI, Vue 3, Tailwind CSS, MariaDB, SQLite, Sanctum, Fortify]
+choixTechniques:
+  - "Patron Strategy : le moteur des accroches (modèle sans IA, Groq, Ollama, Claude, Mistral) se choisit dans .env sans toucher au code"
+  - "File d'attente et planificateur Laravel : les envois sont espacés sans bloquer la page et tout se déclenche à heure fixe"
+  - "MariaDB en production, SQLite en local : les mêmes tests passent sur les deux en CI, avec une migration des données sans perte"
+securite:
+  - "Chaque étudiant ne voit et ne modifie que ses propres candidatures (testé)"
+  - "Mot de passe d'application Gmail stocké chiffré (cast encrypted), jamais affiché"
+  - "Compte démo protégé par 4 verrous indépendants contre tout envoi, remis à zéro chaque nuit"
+  - "Protection CSRF, mots de passe hachés, double authentification et clés d'accès (Fortify)"
+qualite:
+  - "Plus de 180 tests Pest (Gmail et IA simulés)"
+  - "PHPStan et Pint"
+  - "CI GitHub Actions sur SQLite et MariaDB, déploiement automatique chez alwaysdata"
+testsAutomatises: 180
+depot: stagepilot
+liens:
+  demo: https://akir.alwaysdata.net
+  code: https://github.com/mohamed-ali-akir/stagepilot
+captures:
+  - src: ../../assets/projets/stagepilot/tableau-de-bord.png
+    alt: "Tableau de bord de StagePilot : compteurs des candidatures à valider, prêtes, en attente et des réponses, avec le journal des actions de l'application"
+  - src: ../../assets/projets/stagepilot/a-valider.png
+    alt: "Écran « À valider » : accroches personnalisées à relire, corriger ou écarter avant l'envoi"
+  - src: ../../assets/projets/stagepilot/candidatures.png
+    alt: "Liste des candidatures envoyées avec leur statut"
+  - src: ../../assets/projets/stagepilot/suivi-vue.png
+    alt: "Suivi des réponses en colonnes, déplaçables par glisser-déposer (module Vue 3)"
+  - src: ../../assets/projets/stagepilot/statistiques-vue.png
+    alt: "Statistiques des candidatures dessinées en SVG (module Vue 3)"
+  - src: ../../assets/projets/stagepilot/accueil.png
+    alt: "Page d'accueil publique de StagePilot avec le bouton « Essayer la démo »"
+competences:
+  - code: B1.3
+    preuve: "Application publiée en ligne avec une démo publique sans inscription"
+  - code: B1.4
+    preuve: "Projet mené de l'analyse du besoin au déploiement, avec choix techniques documentés"
+  - code: B1.5
+    preuve: "Mise en production chez alwaysdata avec déploiement automatique"
+  - code: B2.1
+    preuve: "Application Laravel complète : Livewire, module Vue 3, API REST"
+  - code: B2.2
+    preuve: "Évolutions successives couvertes par plus de 180 tests et une CI"
+  - code: B2.3
+    preuve: "Modèle relationnel avec contraintes d'unicité, migrations, MariaDB et SQLite"
+  - code: B3.1
+    preuve: "Cloisonnement des données par utilisateur, mot de passe Gmail chiffré"
+  - code: B3.5
+    preuve: "CSRF, double authentification, Policies, limite de requêtes sur l'API"
+appris: "[À COMPLÉTER : 2 ou 3 phrases sur ce que ce projet t'a appris]"
+---

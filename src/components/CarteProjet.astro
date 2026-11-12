@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import BadgeTechno from "./BadgeTechno.astro";
+import BadgeCompetence from "./BadgeCompetence.astro";
+interface Props {
+  projet: CollectionEntry<"projets">;
+  titreNiveau?: "h2" | "h3";
+}
+const { projet, titreNiveau = "h3" } = Astro.props;
+const { data } = projet;
+const visuel = data.captures[0]?.src ?? data.video?.apercu;
+const Titre = titreNiveau;
+const blocs = [...new Set(data.competences.map((c) => c.code.slice(0, 2)))];
+---
+
+<article
+  class="carte group relative flex flex-col overflow-hidden transition-shadow hover:shadow-lg focus-within:shadow-lg"
+  data-projet
+  data-competences={data.competences.map((c) => c.code).join(" ")}
+  data-blocs={blocs.join(" ")}
+  data-technos={data.stack.join("|")}
+>
+  <div class="aspect-[16/10] overflow-hidden border-b border-bordure bg-surface-2">
+    {visuel ? (
+      <Image
+        src={visuel}
+        alt=""
+        width={640}
+        widths={[400, 640]}
+        sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+        class="h-full w-full object-cover object-top transition-transform group-hover:scale-[1.02]"
+      />
+    ) : (
+      <div
+        class="flex h-full items-center justify-center p-6 text-center font-mono text-sm text-doux"
+        aria-hidden="true"
+      >
+        {data.stack.slice(0, 3).join(" · ")}
+      </div>
+    )}
+  </div>
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <p class="text-xs font-semibold tracking-wide text-doux uppercase">{data.type}</p>
+    <Titre class="text-lg">
+      <a href={`/projets/${projet.id}`} class="text-texte no-underline after:absolute after:inset-0 hover:text-accent">
+        {data.titre}
+      </a>
+    </Titre>
+    <p class="text-sm text-doux">{data.resume}</p>
+    <ul class="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Technologies">
+      {data.stack.slice(0, 5).map((t) => (
+        <li>
+          <BadgeTechno nom={t} />
+        </li>
+      ))}
+    </ul>
+    <ul class="flex flex-wrap gap-1.5" aria-label="Compétences du référentiel">
+      {data.competences.map((c) => (
+        <li>
+          <BadgeCompetence code={c.code} lien={false} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</article>

@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import EmailProtege from "../components/EmailProtege.astro";
+import { profil } from "../data/profil";
+---
+
+<Base
+  titre="Mentions légales"
+  description="Mentions légales et politique de confidentialité du portfolio de Mohamed-Ali Akir."
+>
+  <section class="conteneur max-w-3xl space-y-8 py-14">
+    <h1 class="text-4xl">Mentions légales</h1>
+    <section>
+      <h2 class="text-xl">Éditeur</h2>
+      <p class="mt-2">
+        Ce site est un portfolio personnel, édité par {profil.nom}, étudiant. Contact : <EmailProtege />.
+      </p>
+    </section>
+    <section>
+      <h2 class="text-xl">Hébergement</h2>
+      <p class="mt-2">
+        GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
+      </p>
+    </section>
+    <section>
+      <h2 class="text-xl">Données personnelles et cookies</h2>
+      <p class="mt-2">
+        Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience ni aucun traceur, et ne collecte
+        aucune donnée par formulaire. Le choix du thème clair ou sombre est enregistré uniquement dans votre navigateur.
+        L'hébergeur peut conserver des journaux techniques de connexion (adresse IP) pour assurer la sécurité du
+        service.
+      </p>
+    </section>
+    <section>
+      <h2 class="text-xl">Contenus</h2>
+      <p class="mt-2">
+        Les textes et captures présentent mes propres réalisations. Les marques citées (League of Legends, GitHub,
+        Google…) appartiennent à leurs propriétaires.
+      </p>
+    </section>
+  </section>
+</Base>

@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+import Avatar from "../components/Avatar.astro";
+import Texte from "../components/Texte.astro";
+import { profil, frise } from "../data/profil";
+const pastille = { formation: "bg-b1", stage: "bg-accent", emploi: "bg-doux" } as const;
+const libelleType = { formation: "Formation", stage: "Stage", emploi: "Emploi" } as const;
+---
+
+<Base
+  titre="À propos"
+  description="Parcours, compétences techniques et projet professionnel de Mohamed-Ali Akir, étudiant en BTS SIO option SLAM à Chalon-sur-Saône."
+>
+  <section class="conteneur py-14">
+    <div class="flex flex-col gap-8 sm:flex-row sm:items-center">
+      <Avatar taille={140} />
+      <div>
+        <p class="surtitre">À propos</p>
+        <h1 class="mt-2 text-4xl">{profil.nom}</h1>
+        <p class="mt-2 text-doux">
+          {profil.titre} · {profil.ville}
+        </p>
+      </div>
+    </div>
+    <p class="mt-8 max-w-3xl text-lg">{profil.accroche}</p>
+
+    <section aria-labelledby="parcours" class="mt-16">
+      <h2 id="parcours" class="text-2xl">
+        Parcours
+      </h2>
+      <ol class="relative mt-6 space-y-6 border-l-2 border-bordure pl-6">
+        {frise.map((e) => (
+          <li class="relative">
+            <span
+              class:list={["absolute top-1.5 -left-[31px] h-3.5 w-3.5 rounded-full ring-4 ring-fond", pastille[e.type]]}
+              aria-hidden="true"
+            ></span>
+            <p class="text-sm font-semibold text-accent">
+              {e.periode} <span class="font-normal text-doux">· {libelleType[e.type]}</span>
+            </p>
+            <p class="font-semibold">{e.titre}</p>
+            <p class="text-sm text-doux">{e.lieu}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="techniques" class="mt-16">
+      <h2 id="techniques" class="text-2xl">
+        Compétences techniques
+      </h2>
+      <dl class="mt-6 grid gap-4 md:grid-cols-2">
+        {Object.entries(profil.competencesTechniques).map(([categorie, liste]) => (
+          <div class="carte p-5">
+            <dt class="font-semibold">{categorie}</dt>
+            <dd class="mt-3">
+              <ul class="flex flex-wrap gap-1.5">
+                {liste.map((t) => (
+                  <li class="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-xs text-doux">{t}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <div class="mt-16 grid gap-8 md:grid-cols-2">
+      <section aria-labelledby="langues">
+        <h2 id="langues" class="text-2xl">
+          Langues
+        </h2>
+        <ul class="mt-4 space-y-1">
+          {profil.langues.map((l) => (
+            <li>
+              <strong>{l.langue}</strong> {l.niveau}
+              {l.detail && <span class="text-doux"> · {l.detail}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="certifications">
+        <h2 id="certifications" class="text-2xl">
+          Certifications
+        </h2>
+        <ul class="mt-4 space-y-1">
+          {profil.certifications.map((c) => (
+            <li>
+              <strong>{c.nom}</strong> · <Texte texte={c.detail} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="projet-pro" class="mt-16">
+      <h2 id="projet-pro" class="text-2xl">
+        Projet professionnel
+      </h2>
+      <p class="mt-4 max-w-3xl">{profil.recherche}</p>
+      <p class="mt-3 max-w-3xl">
+        <Texte texte={profil.projetProfessionnel} />
+      </p>
+    </section>
+
+    <section id="ce-site" aria-labelledby="titre-ce-site" class="mt-16 scroll-mt-24">
+      <h2 id="titre-ce-site" class="text-2xl">
+        À propos de ce site
+      </h2>
+      <p class="mt-4 max-w-3xl">
+        Ce portfolio est un site statique construit avec Astro, TypeScript et Tailwind CSS, publié sur GitHub Pages par
+        GitHub Actions. Les projets sont de simples fichiers Markdown validés au build, et la grille des compétences
+        comme le tableau de synthèse en PDF sont générés à partir des mêmes données. Il ne dépose aucun cookie et
+        n'utilise aucun traceur.
+      </p>
+      <p class="mt-3">
+        <a href="https://github.com/mohamed-ali-akir/mohamed-ali-akir.github.io" rel="noopener noreferrer">
+          Code source du portfolio ↗
+        </a>
+      </p>
+    </section>
+  </section>
+</Base>

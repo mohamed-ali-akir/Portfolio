@@ -1,0 +1,106 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Avatar from "../components/Avatar.astro";
+import CarteProjet from "../components/CarteProjet.astro";
+import { profil } from "../data/profil";
+import { competences } from "../data/competences";
+import { grille, nombrePreuves } from "../lib/preuves";
+
+const projets = (await getCollection("projets")).sort((a, b) => a.data.ordre - b.data.ordre);
+const phares = projets.filter((p) => p.data.phare);
+const tests = projets.reduce((t, p) => t + (p.data.testsAutomatises ?? 0), 0);
+const cases = await grille();
+const couvertes = competences.filter((c) => nombrePreuves(cases[c.code]) > 0).length;
+const chiffres = [
+  { valeur: `${projets.length}`, libelle: "projets présentés, tous sur GitHub" },
+  { valeur: `${Math.floor(tests / 10) * 10}+`, libelle: "tests automatisés dans mes projets" },
+  { valeur: `${couvertes}/${competences.length}`, libelle: "compétences du référentiel déjà prouvées" },
+  { valeur: "2", libelle: "applications en ligne (démo StagePilot, site de veille)" },
+];
+---
+
+<Base titre={profil.nom} description={`${profil.titre}. ${profil.accroche}`}>
+  <section class="conteneur grid items-center gap-10 py-14 md:grid-cols-[1fr_auto] md:py-20">
+    <div class="max-w-2xl">
+      <p class="surtitre">{profil.titre}</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl">{profil.nom}</h1>
+      <p class="mt-5 text-lg text-doux">{profil.accroche}</p>
+      <p class="mt-5 inline-flex items-start gap-2 rounded-lg bg-accent-pale px-3 py-2 text-sm font-medium text-accent-fort">
+        <span aria-hidden="true">●</span>
+        {profil.recherche}
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/projets" class="bouton bouton-principal">
+          Voir mes projets
+        </a>
+        <a href={profil.cvPdf} class="bouton bouton-secondaire" download>
+          Télécharger mon CV (PDF)
+        </a>
+        <a href="/contact" class="bouton bouton-secondaire">
+          Me contacter
+        </a>
+      </div>
+    </div>
+    <div class="order-first md:order-none">
+      <Avatar taille={200} />
+    </div>
+  </section>
+
+  <section aria-labelledby="titre-chiffres" class="conteneur">
+    <h2 id="titre-chiffres" class="sr-only">
+      En chiffres
+    </h2>
+    <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {chiffres.map((c) => (
+        <div class="carte p-5">
+          <dt class="text-sm text-doux">{c.libelle}</dt>
+          <dd class="order-first text-3xl font-bold text-accent">{c.valeur}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="titre-phares" class="conteneur mt-20">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="surtitre">Réalisations</p>
+        <h2 id="titre-phares" class="mt-2 text-3xl">
+          Projets phares
+        </h2>
+      </div>
+      <a href="/projets" class="text-sm font-semibold">
+        Tous les projets →
+      </a>
+    </div>
+    <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {phares.map((p) => (
+        <li class="flex">
+          <CarteProjet projet={p} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="titre-jury" class="conteneur mt-20">
+    <div class="carte grid gap-6 p-8 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h2 id="titre-jury" class="text-2xl">
+          Pour le jury du BTS SIO
+        </h2>
+        <p class="mt-2 text-doux">
+          Chaque compétence du référentiel est reliée à une réalisation précise : projet, stage ou ce site. Le tableau
+          de synthèse se télécharge en PDF.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/competences" class="bouton bouton-principal">
+          Grille des compétences
+        </a>
+        <a href="/veille" class="bouton bouton-secondaire">
+          Veille technologique
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,27 @@
+---
+import { competence, type CodeCompetence } from "../data/competences";
+interface Props {
+  code: CodeCompetence;
+  lien?: boolean;
+}
+const { code, lien = true } = Astro.props;
+const c = competence(code);
+const couleurs = {
+  B1: "bg-b1-pale text-b1 border-b1/30",
+  B2: "bg-b2-pale text-b2 border-b2/30",
+  B3: "bg-b3-pale text-b3 border-b3/30",
+}[c.bloc];
+const classes = `inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold no-underline ${couleurs}`;
+---
+
+{lien ? (
+  <a href={`/projets?competence=${code}`} class={classes} title={c.libelle}>
+    {code}
+    <span class="sr-only"> : {c.libelle}</span>
+  </a>
+) : (
+  <span class={classes} title={c.libelle}>
+    {code}
+    <span class="sr-only"> : {c.libelle}</span>
+  </span>
+)}

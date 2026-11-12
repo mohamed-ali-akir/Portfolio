@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+
+/* Bascule manuelle du thème : <html data-theme="dark"> */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---- Couleurs (mode clair). Accent bleu-vert pétrole repris du CV, aucun violet. ---- */
+:root {
+  --fond: #f8f7f4;
+  --surface: #ffffff;
+  --surface-2: #f0efea;
+  --bordure: #dedcd5;
+  --texte: #1c2326;
+  --texte-doux: #4f5b60;
+  --accent: #1a6670;
+  --accent-fort: #134f57;
+  --accent-pale: #e3f0f1;
+  --sur-accent: #ffffff;
+  --b1: #2b5a9e;
+  --b1-pale: #e6edf8;
+  --b2: #2c7346;
+  --b2-pale: #e5f2ea;
+  --b3: #a84a12;
+  --b3-pale: #f8ebe2;
+  --attention: #8a5a00;
+  --attention-pale: #fdf3dc;
+  color-scheme: light;
+}
+
+/* ---- Mode sombre : préférence du système, sauf choix explicite « clair » ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #0f1416;
+    --surface: #161d20;
+    --surface-2: #1d2629;
+    --bordure: #2d393d;
+    --texte: #e8eced;
+    --texte-doux: #a7b4b8;
+    --accent: #5fc2cb;
+    --accent-fort: #8ad6dd;
+    --accent-pale: #15363a;
+    --sur-accent: #0b1a1c;
+    --b1: #8fb3ec;
+    --b1-pale: #1a2638;
+    --b2: #84cf9f;
+    --b2-pale: #17291e;
+    --b3: #f0a571;
+    --b3-pale: #33210f;
+    --attention: #f2c66b;
+    --attention-pale: #33280f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fond: #0f1416;
+  --surface: #161d20;
+  --surface-2: #1d2629;
+  --bordure: #2d393d;
+  --texte: #e8eced;
+  --texte-doux: #a7b4b8;
+  --accent: #5fc2cb;
+  --accent-fort: #8ad6dd;
+  --accent-pale: #15363a;
+  --sur-accent: #0b1a1c;
+  --b1: #8fb3ec;
+  --b1-pale: #1a2638;
+  --b2: #84cf9f;
+  --b2-pale: #17291e;
+  --b3: #f0a571;
+  --b3-pale: #33210f;
+  --attention: #f2c66b;
+  --attention-pale: #33280f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-bordure: var(--bordure);
+  --color-texte: var(--texte);
+  --color-doux: var(--texte-doux);
+  --color-accent: var(--accent);
+  --color-accent-fort: var(--accent-fort);
+  --color-accent-pale: var(--accent-pale);
+  --color-sur-accent: var(--sur-accent);
+  --color-b1: var(--b1);
+  --color-b1-pale: var(--b1-pale);
+  --color-b2: var(--b2);
+  --color-b2-pale: var(--b2-pale);
+  --color-b3: var(--b3);
+  --color-b3-pale: var(--b3-pale);
+  --color-attention: var(--attention);
+  --color-attention-pale: var(--attention-pale);
+}
+
+@layer base {
+  html {
+    background: var(--fond);
+    color: var(--texte);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-fond font-sans text-texte antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold tracking-tight text-texte;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  a {
+    @apply text-accent underline decoration-1 underline-offset-2 hover:text-accent-fort;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--accent-pale);
+  }
+}
+
+@layer components {
+  .conteneur {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .carte {
+    @apply rounded-xl border border-bordure bg-surface;
+  }
+  .bouton {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold no-underline transition-colors;
+  }
+  .bouton-principal {
+    @apply bg-accent text-sur-accent hover:bg-accent-fort hover:text-sur-accent;
+  }
+  .bouton-secondaire {
+    @apply border border-bordure bg-surface text-texte hover:border-accent hover:text-accent;
+  }
+  .surtitre {
+    @apply text-sm font-semibold tracking-wide text-accent uppercase;
+  }
+  .a-completer {
+    @apply rounded bg-attention-pale px-1.5 py-0.5 text-attention;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,26 @@
+---
+// L'adresse n'est jamais écrite en clair dans le HTML : elle est reconstruite en JavaScript.
+// Sans JavaScript, un texte lisible par un humain (mais pas par un robot simple) reste affiché.
+import { profil } from "../data/profil";
+interface Props {
+  classe?: string;
+}
+const { utilisateur, domaine } = profil.email;
+const code = btoa(`${utilisateur}|${domaine}`);
+---
+
+<span class:list={["email-protege", Astro.props.classe]} data-code={code}>
+  <span class="email-repli">
+    {utilisateur} [arobase] {domaine.replace(".", " [point] ")}
+  </span>
+</span>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>(".email-protege")) {
+    const [u, d] = atob(el.dataset["code"] ?? "").split("|");
+    if (!u || !d) continue;
+    const a = document.createElement("a");
+    a.href = `mailto:${u}@${d}`;
+    a.textContent = `${u}@${d}`;
+    el.replaceChildren(a);
+  }
+</script>
