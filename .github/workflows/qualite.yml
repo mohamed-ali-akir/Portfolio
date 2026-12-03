@@ -36,4 +36,7 @@ jobs:
       - name: Accessibilité (axe-core, WCAG 2.2 AA)
         run: npm run test:a11y
       - name: Lighthouse (seuil 95 sur les 4 scores)
-        run: npx --yes @lhci/cli@0.15.1 autorun
+        # Le site est servi sous /Portfolio : on recopie dist/ dans ce sous-dossier.
+        run: |
+          mkdir -p _lighthouse && cp -r dist _lighthouse/Portfolio
+          npx --yes @lhci/cli@0.15.1 autorun

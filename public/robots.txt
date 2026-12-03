@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /competences/impression
+Disallow: /Portfolio/competences/impression
 
-Sitemap: https://mohamed-ali-akir.github.io/sitemap-index.xml
+Sitemap: https://mohamed-ali-akir.github.io/Portfolio/sitemap-index.xml

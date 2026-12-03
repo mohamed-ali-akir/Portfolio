@@ -11,7 +11,7 @@ d'Efface-moi corrigé (`rgpd-app` → `efface-moi`), stage chez Nex Informatique
 Étudiant en **BTS SIO option SLAM** (développement d'applications) à Chalon-sur-Saône. Je construis des applications
 complètes, testées et utilisées pour de vrai : web, bureau et mobile.
 
-🌐 **Portfolio : [mohamed-ali-akir.github.io](https://mohamed-ali-akir.github.io)** · [LinkedIn](https://www.linkedin.com/in/mohamed-ali-akir)
+🌐 **Portfolio : [mohamed-ali-akir.github.io/Portfolio](https://mohamed-ali-akir.github.io/Portfolio/)** · [LinkedIn](https://www.linkedin.com/in/mohamed-ali-akir)
 
 🎯 Stage de 2e année du 4 janvier au 12 février 2027, puis **recherche d'une alternance en développement**.
 

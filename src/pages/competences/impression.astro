@@ -1,4 +1,5 @@
 ---
+import { URL_PUBLIQUE } from "../../../site.config.mjs";
 // Page utilisée uniquement pour fabriquer le PDF du tableau de synthèse (npm run pdf).
 import Base from "../../layouts/Base.astro";
 import GrilleCompetences from "../../components/GrilleCompetences.astro";
@@ -13,7 +14,7 @@ import { dateFr } from "../../lib/texte";
       {profil.nom} · {profil.formation[0].etablissement} · {profil.formation[0].periode} · mis à jour le{" "}
       {dateFr(new Date())}
     </p>
-    <p class="mt-1 text-sm">Version en ligne et preuves : https://mohamed-ali-akir.github.io/competences</p>
+    <p class="mt-1 text-sm">Version en ligne et preuves : {URL_PUBLIQUE}competences</p>
     <div class="mt-4">
       <GrilleCompetences impression />
     </div>

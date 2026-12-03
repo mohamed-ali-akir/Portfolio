@@ -2,10 +2,11 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { SITE, BASE } from "./site.config.mjs";
 
 export default defineConfig({
-  site: "https://mohamed-ali-akir.github.io",
-  base: "/",
+  site: SITE,
+  base: BASE || "/",
   trailingSlash: "ignore",
   output: "static",
   // La page d'impression sert uniquement à fabriquer le PDF : on l'exclut du sitemap.
