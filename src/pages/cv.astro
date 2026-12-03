@@ -45,13 +45,15 @@ const projets = (await getCollection("projets"))
             </h3>
             <span class="text-sm text-doux">{s.data.periode}</span>
           </div>
-          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
-            {s.data.missions.map((m) => (
-              <li>
-                <Texte texte={m} />
-              </li>
-            ))}
-          </ul>
+          {s.data.missions.length > 0 && (
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+              {s.data.missions.map((m) => (
+                <li>
+                  <Texte texte={m} />
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
       {profil.experiencesHorsInformatique.map((e) => (

@@ -1,6 +1,6 @@
 ---
 titre: LoL Companion
-ordre: 6
+ordre: 7
 phare: false
 type: Projet personnel
 resume: Application de bureau compagnon pour League of Legends (et Deadlock), qui lit le client lancé sur le PC sans clé API.
@@ -34,5 +34,4 @@ competences:
     preuve: "Application Electron reliée au client local et à des statistiques publiques"
   - code: B2.2
     preuve: "Maintenance évolutive suivie dans un journal des versions"
-appris: "[À COMPLÉTER : 2 ou 3 phrases sur ce que ce projet t'a appris]"
 ---

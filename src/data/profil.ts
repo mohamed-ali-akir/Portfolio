@@ -1,5 +1,5 @@
 // Données personnelles affichées sur le site. Source : CV et réponses de l'étudiant.
-// Règle : rien d'inventé. Ce qui manque est écrit « [À COMPLÉTER : ...] ».
+// Règle : rien d'inventé. Ce qui n'est pas encore connu n'est pas affiché.
 
 export const profil = {
   nom: "Mohamed-Ali Akir",
@@ -15,13 +15,10 @@ export const profil = {
   github: "https://github.com/mohamed-ali-akir",
   linkedin: "https://www.linkedin.com/in/mohamed-ali-akir",
   cvPdf: "/cv.pdf",
-  projetProfessionnel:
-    "[À COMPLÉTER : ton projet après le BTS (alternance, licence, école d'ingénieur…) en 2 ou 3 phrases]",
   langues: [
     { langue: "Anglais", niveau: "C1", detail: "documentation technique sans difficulté" },
     { langue: "Espagnol", niveau: "B1", detail: "" },
   ],
-  certifications: [{ nom: "PIX", detail: "[À COMPLÉTER : score et date]" }],
   formation: [
     { diplome: "BTS SIO option SLAM", etablissement: "Lycée Mathias, Chalon-sur-Saône", periode: "2025 – 2027" },
     { diplome: "Baccalauréat général", etablissement: "Lycée Saint-Charles", periode: "2025" },

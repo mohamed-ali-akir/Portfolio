@@ -1,6 +1,6 @@
 ---
 titre: Efface-moi
-ordre: 2
+ordre: 3
 phare: true
 type: Projet réalisé dans le cadre du BTS SIO SLAM
 resume: Application web full stack qui aide une personne à faire supprimer ses données personnelles publiées en ligne, en s'appuyant sur le RGPD.
@@ -49,5 +49,4 @@ competences:
     preuve: "Protection SSRF et confidentialité des données (purge, suppression en cascade)"
   - code: B3.5
     preuve: "Sanctum SPA avec CSRF, autorisation OAuth minimale, analyse statique et 320 tests"
-appris: "[À COMPLÉTER : 2 ou 3 phrases sur ce que ce projet t'a appris]"
 ---

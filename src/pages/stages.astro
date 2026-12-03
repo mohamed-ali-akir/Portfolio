@@ -37,17 +37,21 @@ const stages = (await getCollection("stages")).sort((a, b) => a.data.ordre - b.d
                 </span>
               )}
             </div>
-            <h3 class="mt-6 text-sm font-semibold tracking-wide text-doux uppercase">Missions</h3>
-            <ul class="mt-3 space-y-2">
-              {s.data.missions.map((m) => (
-                <li class="flex gap-3">
-                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-                  <span>
-                    <Texte texte={m} />
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {s.data.missions.length > 0 && (
+              <>
+                <h3 class="mt-6 text-sm font-semibold tracking-wide text-doux uppercase">Missions</h3>
+                <ul class="mt-3 space-y-2">
+                  {s.data.missions.map((m) => (
+                    <li class="flex gap-3">
+                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                      <span>
+                        <Texte texte={m} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             {s.data.lienPublic && (
               <p class="mt-5">
                 <a href={s.data.lienPublic.url} rel="noopener noreferrer">

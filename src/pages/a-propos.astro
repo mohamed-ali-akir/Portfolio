@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import Avatar from "../components/Avatar.astro";
-import Texte from "../components/Texte.astro";
 import { profil, frise } from "../data/profil";
 const pastille = { formation: "bg-b1", stage: "bg-accent", emploi: "bg-doux" } as const;
 const libelleType = { formation: "Formation", stage: "Stage", emploi: "Emploi" } as const;
@@ -65,42 +64,25 @@ const libelleType = { formation: "Formation", stage: "Stage", emploi: "Emploi" }
       </dl>
     </section>
 
-    <div class="mt-16 grid gap-8 md:grid-cols-2">
-      <section aria-labelledby="langues">
-        <h2 id="langues" class="text-2xl">
-          Langues
-        </h2>
-        <ul class="mt-4 space-y-1">
-          {profil.langues.map((l) => (
-            <li>
-              <strong>{l.langue}</strong> {l.niveau}
-              {l.detail && <span class="text-doux"> · {l.detail}</span>}
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="certifications">
-        <h2 id="certifications" class="text-2xl">
-          Certifications
-        </h2>
-        <ul class="mt-4 space-y-1">
-          {profil.certifications.map((c) => (
-            <li>
-              <strong>{c.nom}</strong> · <Texte texte={c.detail} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+    <section aria-labelledby="langues" class="mt-16">
+      <h2 id="langues" class="text-2xl">
+        Langues
+      </h2>
+      <ul class="mt-4 space-y-1">
+        {profil.langues.map((l) => (
+          <li>
+            <strong>{l.langue}</strong> {l.niveau}
+            {l.detail && <span class="text-doux"> · {l.detail}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <section aria-labelledby="projet-pro" class="mt-16">
       <h2 id="projet-pro" class="text-2xl">
         Projet professionnel
       </h2>
       <p class="mt-4 max-w-3xl">{profil.recherche}</p>
-      <p class="mt-3 max-w-3xl">
-        <Texte texte={profil.projetProfessionnel} />
-      </p>
     </section>
 
     <section id="ce-site" aria-labelledby="titre-ce-site" class="mt-16 scroll-mt-24">

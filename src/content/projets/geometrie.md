@@ -1,6 +1,6 @@
 ---
 titre: Géométrie, apprendre en jouant
-ordre: 4
+ordre: 5
 phare: false
 type: Application de bureau
 resume: Application WPF qui apprend aux élèves de CM1 et CM2 à calculer aires et périmètres, avec correction, formules et progression.
@@ -25,5 +25,4 @@ competences:
     preuve: "Application de bureau WPF avec un cœur métier séparé de l'interface"
   - code: B2.2
     preuve: "Règles métier couvertes par des tests xUnit et une CI stricte"
-appris: "[À COMPLÉTER : 2 ou 3 phrases sur ce que ce projet t'a appris]"
 ---

@@ -1,6 +1,6 @@
 ---
 titre: JobPilot
-ordre: 5
+ordre: 6
 phare: false
 type: Projet fil rouge de cours
 resume: Gestion d'offres d'emploi, d'entreprises et de candidats, construite séance après séance en cours de Laravel.
@@ -20,5 +20,4 @@ competences:
     preuve: "CRUD Laravel complet avec validation et authentification"
   - code: B2.3
     preuve: "Migrations, relations un-à-plusieurs et plusieurs-à-plusieurs"
-appris: "[À COMPLÉTER : 2 ou 3 phrases sur ce que ce projet t'a appris]"
 ---

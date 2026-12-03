@@ -1,7 +1,7 @@
 ---
 titre: Veille IA
-ordre: 3
-phare: true
+ordre: 4
+phare: false
 type: Veille technologique automatisée
 resume: Outil qui collecte chaque jour l'actualité de l'intelligence artificielle pour les développeurs, la fait résumer et noter par une IA, puis la publie sur un site.
 besoin: Suivre l'actualité de l'IA sans lire des dizaines de sites à la main, en gardant des sources vérifiables.
@@ -42,5 +42,4 @@ competences:
     preuve: "Base SQLite avec contrainte d'unicité et migration de schéma"
   - code: B3.4
     preuve: "Requêtes paramétrées, protection XSS, secrets hors du code"
-appris: "[À COMPLÉTER : 2 ou 3 phrases sur ce que ce projet t'a appris]"
 ---

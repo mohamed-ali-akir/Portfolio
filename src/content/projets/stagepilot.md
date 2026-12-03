@@ -61,5 +61,4 @@ competences:
     preuve: "Cloisonnement des données par utilisateur, mot de passe Gmail chiffré"
   - code: B3.5
     preuve: "CSRF, double authentification, Policies, limite de requêtes sur l'API"
-appris: "[À COMPLÉTER : 2 ou 3 phrases sur ce que ce projet t'a appris]"
 ---

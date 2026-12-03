@@ -46,18 +46,18 @@ les codes de `competencesPrevues` vers `competences` (avec une phrase de preuve)
 
 ### Le profil, la photo, le CV
 
-- Textes du profil, frise, langues, certifications : `src/data/profil.ts`.
+- Textes du profil, frise, langues : `src/data/profil.ts`.
 - Photo : dépose `src/assets/photo.jpg` (carrée de préférence). Sans photo, les initiales s'affichent.
 - CV : remplace `public/cv.pdf`.
 
-## Reste à compléter
+## Pour plus tard
 
-Ces champs affichent `[À COMPLÉTER]` sur le site, surlignés en jaune :
+Rien n'est affiché sur le site tant que l'information n'existe pas. À ajouter quand ce sera prêt :
 
-- [ ] Score et date de la certification PIX (`src/data/profil.ts`)
-- [ ] Projet professionnel après le BTS (`src/data/profil.ts`)
-- [ ] « Ce que j'ai appris » de chaque projet (champ `appris` des 6 fichiers de `src/content/projets/`)
-- [ ] Poste et missions du stage chez Emelista, après le stage (`src/content/stages/emelista.md`)
+- [ ] « Ce que j'ai appris » d'un projet : champ facultatif `appris` dans `src/content/projets/<id>.md` (la section
+      apparaît dès qu'il est rempli)
+- [ ] Missions du stage chez Emelista, après le stage : champ `missions` de `src/content/stages/emelista.md`
+- [ ] Projet professionnel et certifications (PIX) : `src/data/profil.ts` et `src/pages/a-propos.astro`
 - [ ] Photo de profil (`src/assets/photo.jpg`)
 - [ ] Accord de Nex Informatique pour détailler les applications du stage (sinon la description reste générale)
 
