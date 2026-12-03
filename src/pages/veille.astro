@@ -1,4 +1,5 @@
 ---
+import { lien } from "../lib/url";
 import Base from "../layouts/Base.astro";
 import { derniersArticles, URL_FLUX } from "../lib/veille";
 import { dateFr } from "../lib/texte";
@@ -54,7 +55,7 @@ const SITE = "https://mohamed-ali-akir.github.io/veille-ia/";
       <a href={URL_FLUX} class="bouton bouton-secondaire" rel="noopener noreferrer">
         S'abonner au flux RSS
       </a>
-      <a href="/projets/veille-ia" class="bouton bouton-secondaire">
+      <a href={lien("/projets/veille-ia")} class="bouton bouton-secondaire">
         Fiche du projet
       </a>
     </div>

@@ -1,6 +1,6 @@
 # Portfolio BTS SIO SLAM · Mohamed-Ali Akir
 
-Site personnel publié sur **https://mohamed-ali-akir.github.io** : projets, grille des compétences du référentiel BTS SIO
+Site personnel publié sur **https://mohamed-ali-akir.github.io/Portfolio/** : projets, grille des compétences du référentiel BTS SIO
 (option SLAM), stages, veille technologique, CV et contact.
 
 Site statique construit avec **Astro**, **TypeScript** strict et **Tailwind CSS**, publié sur **GitHub Pages** par
@@ -66,7 +66,10 @@ pendant le stage chez Emelista.
 
 ## Déploiement
 
-1. Dépôt GitHub nommé exactement `mohamed-ali-akir.github.io`.
+1. Le dépôt `Portfolio` est servi sous `/Portfolio/` : l'adresse et ce chemin sont réglés dans `site.config.mjs`
+   (tous les liens internes passent par `lien()` de `src/lib/url.ts`). Pour publier à la racine
+   (`https://mohamed-ali-akir.github.io/`), renommer le dépôt en `mohamed-ali-akir.github.io`, mettre `BASE = ""` et
+   corriger `public/robots.txt` et `lighthouserc.json`.
 2. **Settings → Pages → Source : GitHub Actions**.
 3. Chaque push sur `main` lance `.github/workflows/deploy.yml`. Le site est aussi reconstruit chaque lundi pour
    rafraîchir les derniers articles de la veille.

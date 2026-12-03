@@ -1,4 +1,5 @@
 ---
+import { lien } from "../lib/url";
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Avatar from "../components/Avatar.astro";
@@ -31,13 +32,13 @@ const chiffres = [
         {profil.recherche}
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/projets" class="bouton bouton-principal">
+        <a href={lien("/projets")} class="bouton bouton-principal">
           Voir mes projets
         </a>
-        <a href={profil.cvPdf} class="bouton bouton-secondaire" download>
+        <a href={lien(profil.cvPdf)} class="bouton bouton-secondaire" download>
           Télécharger mon CV (PDF)
         </a>
-        <a href="/contact" class="bouton bouton-secondaire">
+        <a href={lien("/contact")} class="bouton bouton-secondaire">
           Me contacter
         </a>
       </div>
@@ -69,7 +70,7 @@ const chiffres = [
           Projets phares
         </h2>
       </div>
-      <a href="/projets" class="text-sm font-semibold">
+      <a href={lien("/projets")} class="text-sm font-semibold">
         Tous les projets →
       </a>
     </div>
@@ -94,10 +95,10 @@ const chiffres = [
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href="/competences" class="bouton bouton-principal">
+        <a href={lien("/competences")} class="bouton bouton-principal">
           Grille des compétences
         </a>
-        <a href="/veille" class="bouton bouton-secondaire">
+        <a href={lien("/veille")} class="bouton bouton-secondaire">
           Veille technologique
         </a>
       </div>
