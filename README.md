@@ -61,8 +61,7 @@ Rien n'est affiché sur le site tant que l'information n'existe pas. À ajouter 
 - [ ] Photo de profil (`src/assets/photo.jpg`)
 - [ ] Accord de Nex Informatique pour détailler les applications du stage (sinon la description reste générale)
 
-Compétences encore sans preuve : **B1.1** (patrimoine informatique) et **B3.3** (sécurité des équipements), prévues
-pendant le stage chez Emelista.
+Compétence encore sans preuve : **B1.1** (patrimoine informatique), prévue pendant le stage chez Emelista.
 
 ## Déploiement
 

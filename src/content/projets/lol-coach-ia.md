@@ -1,6 +1,6 @@
 ---
 titre: LoL Coach IA
-ordre: 7
+ordre: 9
 phare: false
 type: Projet personnel
 resume: Coach pour League of Legends qui repose sur des modèles entraînés à partir de vraies parties classées. Il diagnostique les points faibles du joueur, chiffre le coût de chaque mort et suit ses erreurs d'une partie à l'autre.

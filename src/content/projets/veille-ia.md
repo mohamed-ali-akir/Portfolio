@@ -1,6 +1,6 @@
 ---
 titre: Veille IA
-ordre: 4
+ordre: 6
 phare: false
 type: Veille technologique automatisée
 resume: Outil qui collecte chaque jour l'actualité de l'intelligence artificielle pour les développeurs, la fait résumer et noter par une IA, puis la publie sur un site.
