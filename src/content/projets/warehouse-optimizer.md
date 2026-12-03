@@ -1,7 +1,7 @@
 ---
 titre: Warehouse Optimizer
-ordre: 5
-phare: false
+ordre: 3
+phare: true
 type: Projet personnel
 resume: Optimisation des trajets des préparateurs de commandes en entrepôt et prévision du nombre de préparateurs nécessaires chaque jour, sur un entrepôt simulé et des données publiques.
 besoin: Préparateur de commandes en entrepôt pendant deux étés, j'ai voulu mesurer ce qu'un algorithme fait gagner par rapport au prélèvement dans l'ordre de la liste.

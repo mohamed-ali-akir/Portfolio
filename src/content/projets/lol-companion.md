@@ -1,6 +1,6 @@
 ---
 titre: LoL Companion
-ordre: 8
+ordre: 9
 phare: false
 type: Projet personnel
 resume: Application de bureau compagnon pour League of Legends (et Deadlock), qui lit le client lancé sur le PC sans clé API.

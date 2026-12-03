@@ -1,6 +1,6 @@
 ---
 titre: JobPilot
-ordre: 7
+ordre: 8
 phare: false
 type: Projet fil rouge de cours
 resume: Gestion d'offres d'emploi, d'entreprises et de candidats, construite séance après séance en cours de Laravel.
