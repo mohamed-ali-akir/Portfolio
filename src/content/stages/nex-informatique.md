@@ -5,8 +5,8 @@ periode: Mai 2026 – juin 2026
 ordre: 1
 statut: termine
 missions:
-  - "Contribution à la migration, module par module, d'une application métier PHP vers Laravel (clients, factures, devis, stocks, droits) : modèles Eloquent, contrôleurs, routes, vues Blade et gestion des droits"
-  - "Participation au développement d'une application Android (Kotlin, Jetpack Compose) qui classe les appels des employés en professionnel ou personnel et les transmet en JSON à une API Laravel"
+  - "Contribution, en binôme, à la migration, module par module, d'une application métier PHP vers Laravel (clients, factures, devis, stocks, droits) : modèles Eloquent, contrôleurs, routes, vues Blade et gestion des droits"
+  - "Participation au développement de NexTel, application Android (Kotlin, Jetpack Compose) qui classe les appels des employés en professionnel ou personnel et les transmet en JSON à une API Laravel"
   - "Adaptation d'un plugin WordPress de listes et filtres AJAX en production, en fiabilisant le classement de données touristiques hétérogènes"
 technos: [PHP, Laravel, MySQL, Kotlin, Jetpack Compose, WordPress, JavaScript]
 lienPublic:
@@ -27,8 +27,6 @@ competences:
     preuve: "Migration d'une application métier PHP vers Laravel"
   - code: B2.3
     preuve: "Modèles Eloquent et échanges de données en JSON"
-  - code: B3.1
-    preuve: "Traitement de données d'appels des employés"
   - code: B3.4
     preuve: "Gestion des droits dans l'application migrée"
 ---

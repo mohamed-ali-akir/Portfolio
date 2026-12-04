@@ -49,6 +49,7 @@ export const preuvesPortfolio = {
   detail: {
     "B1.3": "Site personnel publié et référencé (sitemap, Open Graph)",
     "B1.6": "Présentation de mon parcours, de ma veille et de mes réalisations",
-    "B3.2": "Identité professionnelle maîtrisée : aucun traceur, e-mail protégé, pas de téléphone publié",
+    "B3.2":
+      "Identité professionnelle maîtrisée : aucun traceur, e-mail protégé, ni téléphone ni e-mail dans le CV en ligne (contrôlé à chaque build)",
   } as Partial<Record<CodeCompetence, string>>,
 };

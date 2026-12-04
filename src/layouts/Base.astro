@@ -37,6 +37,7 @@ const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`)
     <link rel="sitemap" href={lien("/sitemap-index.xml")} />
     <meta name="author" content={profil.nom} />
     <meta name="theme-color" content="#1a6670" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={`Portfolio de ${profil.nom}`} />

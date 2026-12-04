@@ -3,7 +3,6 @@ import { lien } from "../lib/url";
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import EmailProtege from "../components/EmailProtege.astro";
-import Texte from "../components/Texte.astro";
 import { profil } from "../data/profil";
 const stages = (await getCollection("stages")).sort((a, b) => b.data.ordre - a.data.ordre);
 const projets = (await getCollection("projets"))
@@ -11,13 +10,16 @@ const projets = (await getCollection("projets"))
   .sort((a, b) => a.data.ordre - b.data.ordre);
 ---
 
-<Base titre="CV" description="CV de Mohamed-Ali Akir, développeur full stack PHP / Laravel en BTS SIO option SLAM.">
+<Base
+  titre="CV"
+  description="CV de Mohamed-Ali Akir, développeur full stack orienté IA et sécurité, en BTS SIO option SLAM, en recherche d'alternance."
+>
   <section class="conteneur max-w-4xl py-14">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="surtitre">Curriculum vitæ</p>
         <h1 class="mt-2 text-4xl">{profil.nom}</h1>
-        <p class="mt-2 text-lg text-accent">Stagiaire développeur full stack · PHP / Laravel</p>
+        <p class="mt-2 text-lg text-accent">{profil.objectif}</p>
       </div>
       <a href={lien(profil.cvPdf)} class="bouton bouton-principal" download>
         Télécharger le CV (PDF)
@@ -33,7 +35,9 @@ const projets = (await getCollection("projets"))
         LinkedIn
       </a>
     </p>
-    <p class="mt-6 border-l-4 border-accent pl-4">{profil.accroche}</p>
+    <p class="mt-6 border-l-4 border-accent pl-4">
+      {profil.accroche} {profil.recherche}
+    </p>
 
     <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Expérience</h2>
     <ul class="mt-6 space-y-6">
@@ -41,16 +45,14 @@ const projets = (await getCollection("projets"))
         <li>
           <div class="flex flex-wrap justify-between gap-2">
             <h3 class="font-semibold">
-              <Texte texte={s.data.poste} /> · {s.data.entreprise}
+              {s.data.poste} · {s.data.entreprise}
             </h3>
             <span class="text-sm text-doux">{s.data.periode}</span>
           </div>
           {s.data.missions.length > 0 && (
             <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
               {s.data.missions.map((m) => (
-                <li>
-                  <Texte texte={m} />
-                </li>
+                <li>{m}</li>
               ))}
             </ul>
           )}

@@ -8,7 +8,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   h1{font-size:96px;margin:20px 0;letter-spacing:-2px} .d{font-size:36px;color:#4f5b60;max-width:950px;line-height:1.35}
   .u{position:absolute;bottom:50px;left:90px;font-size:28px;color:#1a6670;font-weight:600}</style></head><body>
   <p class="s">Portfolio · BTS SIO option SLAM</p><h1>Mohamed-Ali Akir</h1>
-  <p class="d">Développeur full stack PHP / Laravel : projets, compétences du référentiel et veille technologique.</p>
+  <p class="d">Développeur full stack orienté IA et sécurité : projets, compétences du référentiel et veille technologique.</p>
   <p class="u">${URL_PUBLIQUE.replace("https://", "").replace(/\/$/, "")}</p></body></html>`;
 const navigateur = await lancer();
 const page = await navigateur.newPage({ viewport: { width: 1200, height: 630 } });

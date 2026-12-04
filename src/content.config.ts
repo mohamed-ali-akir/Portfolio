@@ -41,7 +41,6 @@ const projets = defineCollection({
       captures: z.array(z.object({ src: image(), alt: z.string().min(10) })).default([]),
       video: z.object({ mp4: z.string(), webm: z.string(), apercu: image(), alt: z.string() }).optional(),
       competences: z.array(preuve).min(1),
-      appris: z.string().optional(), // « Ce que j'ai appris » : section masquée si absent
     }),
 });
 

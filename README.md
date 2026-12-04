@@ -20,7 +20,9 @@ npm run dev          # http://localhost:4321
 | `npm run build`      | Construit le site dans `dist/`                                                                |
 | `npm run preview`    | Sert `dist/` en local (fonctionne **hors ligne** : plan B le jour de l'oral)                  |
 | `npm run pdf`        | Génère le tableau de synthèse PDF (`public/documents/tableau-de-synthese.pdf`) après un build |
-| `npm run verifier`   | Tout vérifier : types, lint, build, PDF, liens, accessibilité                                 |
+| `npm run verifier`   | Tout vérifier : types, lint, build, PDF, coordonnées, liens, CSP, accessibilité               |
+| `npm run test:pdf`   | Refuse tout PDF de `public/` qui contient un numéro de téléphone ou une adresse e-mail        |
+| `npm run test:csp`   | Ouvre chaque page dans Chromium : la politique de sécurité du contenu ne doit rien bloquer    |
 | `npm run test:a11y`  | axe-core (WCAG 2.2 AA) sur toutes les pages, thèmes clair et sombre, 1280 px et 360 px        |
 | `npm run test:liens` | Liens internes, ancres et fichiers (`npm run test:liens:externes` pour les liens externes)    |
 | `npm run captures`   | Retélécharge les captures des projets depuis leurs dépôts GitHub                              |
@@ -48,18 +50,16 @@ les codes de `competencesPrevues` vers `competences` (avec une phrase de preuve)
 
 - Textes du profil, frise, langues : `src/data/profil.ts`.
 - Photo : dépose `src/assets/photo.jpg` (carrée de préférence). Sans photo, les initiales s'affichent.
-- CV : remplace `public/cv.pdf`.
+- CV : remplace `public/cv.pdf` par une **version sans téléphone ni e-mail** (le CV complet reste pour les
+  candidatures directes). `npm run test:pdf` et le déploiement refusent un PDF qui contient des coordonnées.
 
 ## Pour plus tard
 
 Rien n'est affiché sur le site tant que l'information n'existe pas. À ajouter quand ce sera prêt :
 
-- [ ] « Ce que j'ai appris » d'un projet : champ facultatif `appris` dans `src/content/projets/<id>.md` (la section
-      apparaît dès qu'il est rempli)
 - [ ] Missions du stage chez Emelista, après le stage : champ `missions` de `src/content/stages/emelista.md`
-- [ ] Projet professionnel et certifications (PIX) : `src/data/profil.ts` et `src/pages/a-propos.astro`
+- [ ] Certifications (PIX) : `src/data/profil.ts` et `src/pages/a-propos.astro`
 - [ ] Photo de profil (`src/assets/photo.jpg`)
-- [ ] Accord de Nex Informatique pour détailler les applications du stage (sinon la description reste générale)
 
 Compétence encore sans preuve : **B1.1** (patrimoine informatique), prévue pendant le stage chez Emelista.
 
@@ -71,10 +71,21 @@ Compétence encore sans preuve : **B1.1** (patrimoine informatique), prévue pen
    corriger `public/robots.txt` et `lighthouserc.json`.
 2. **Settings → Pages → Source : GitHub Actions**.
 3. Chaque push sur `main` lance `.github/workflows/deploy.yml`. Le site est aussi reconstruit chaque lundi pour
-   rafraîchir les derniers articles de la veille.
+   rafraîchir les derniers articles de la veille. Rien n'est publié si les types, le lint, le contrôle des PDF, les
+   liens ou la CSP échouent.
 
-`.github/workflows/qualite.yml` vérifie chaque push : types, lint, format, build, PDF, liens, accessibilité et
-Lighthouse (seuil 95 sur les 4 scores).
+`.github/workflows/qualite.yml` vérifie chaque push : types, lint, format, build, PDF, coordonnées, liens, CSP,
+accessibilité et Lighthouse (seuil 95 sur les 4 scores).
+
+## Sécurité
+
+| Mesure                                 | Où                                                                                 |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| Politique de sécurité du contenu (CSP) | `astro.config.mjs` : tout est interdit par défaut, scripts et styles par empreinte |
+| Aucune coordonnée dans les PDF publiés | `scripts/verifier-pdf.mjs`, lancé avant chaque déploiement                         |
+| E-mail absent du HTML                  | `src/components/EmailProtege.astro` (reconstruit en JavaScript)                    |
+| Moindre privilège dans GitHub Actions  | `deploy.yml` : le job de build lit seulement le dépôt, seul le job `deploy` publie |
+| Dépendances suivies                    | Dependabot (`.github/dependabot.yml`), `npm audit` sans alerte                     |
 
 ## Structure
 
@@ -87,7 +98,7 @@ src/
   lib/               grille des preuves, API GitHub, flux RSS de la veille
   components/        cartes, badges, grille, galerie, e-mail protégé, thème
   pages/             une page par route
-scripts/             captures, PDF, image de partage, vérifications
+scripts/             captures, PDF, image de partage, vérifications (liens, PDF, CSP, accessibilité)
 ```
 
 ## Choix techniques

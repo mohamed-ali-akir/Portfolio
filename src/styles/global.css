@@ -149,9 +149,6 @@
   .surtitre {
     @apply text-sm font-semibold tracking-wide text-accent uppercase;
   }
-  .a-completer {
-    @apply rounded bg-attention-pale px-1.5 py-0.5 text-attention;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

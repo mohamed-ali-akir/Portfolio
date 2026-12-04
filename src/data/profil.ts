@@ -4,13 +4,16 @@
 export const profil = {
   nom: "Mohamed-Ali Akir",
   initiales: "MA",
-  titre: "Étudiant développeur full stack · BTS SIO option SLAM",
+  titre: "Développeur full stack orienté IA et sécurité · BTS SIO option SLAM",
+  // Intitulé du poste recherché, affiché en tête de la page CV (même formule que le CV en PDF).
+  objectif: "Alternance développeur orienté IA et sécurité · Cycle ingénieur ou BUT 3 Info",
   accroche:
-    "Étudiant développeur full stack, plus à l'aise en PHP / Laravel, attentif à la fiabilité. Je construis des applications complètes, testées et utilisées pour de vrai : web, bureau et mobile.",
+    "Développeur full stack orienté IA et sécurité : classifieur NLP et audit OWASP menés sur une application réelle, avec tests et intégration continue systématiques.",
   recherche:
-    "Stage de 2e année trouvé (du 4 janvier au 12 février 2027). Je recherche ensuite une alternance en développement.",
+    "Je recherche une alternance en développement logiciel, IA ou sécurité applicative à partir de septembre 2027 (cycle ingénieur ou BUT 3 Informatique, rythme selon l'école), en Bourgogne ou à Lyon.",
   ville: "Chalon-sur-Saône",
   // L'adresse est découpée pour ne jamais apparaître en clair dans le HTML (voir EmailProtege.astro).
+  // Le CV en ligne (public/cv.pdf) ne contient ni téléphone ni e-mail : `npm run test:pdf` le vérifie.
   email: { utilisateur: "aliakir679", domaine: "gmail.com" },
   github: "https://github.com/mohamed-ali-akir",
   linkedin: "https://www.linkedin.com/in/mohamed-ali-akir",
@@ -25,27 +28,19 @@ export const profil = {
   ],
   experiencesHorsInformatique: [
     {
-      poste: "Préparateur de commandes",
-      entreprise: "Amazon",
-      periode: "Étés 2025 et 2026",
+      poste: "Préparateur de commandes (intérim)",
+      entreprise: "Amazon, Sevrey",
+      periode: "Juil. – août 2025 · juil. – août 2026",
       detail:
         "Réembauché pour une 2e saison ; respect strict des procédures qualité et des objectifs de productivité sur un volume élevé de commandes.",
     },
   ],
   competencesTechniques: {
-    Langages: ["PHP", "JavaScript / TypeScript", "SQL (MySQL / MariaDB)", "Kotlin", "C#", "Python"],
-    "Frameworks et CMS": [
-      "Laravel (Eloquent, Blade, Livewire)",
-      "React (TanStack Query)",
-      "Vue.js",
-      "Tailwind CSS",
-      "Jetpack Compose",
-      "WPF / .NET",
-      "Electron",
-      "WordPress",
-    ],
-    "Web et API": ["API REST / JSON", "OAuth 2.0", "Sanctum"],
-    Outils: ["Git / GitHub", "GitHub Actions (CI/CD)", "Pest", "Vitest", "xUnit", "PHPStan", "Android Studio"],
+    Langages: ["Python", "PHP", "JavaScript / TypeScript", "SQL (MySQL / MariaDB)", "Kotlin"],
+    "IA et données": ["scikit-learn", "NLP (TF-IDF)", "spaCy", "pandas", "Validation croisée"],
+    Sécurité: ["OWASP Top 10", "CVSS 3.1", "Semgrep", "OWASP ZAP", "Gitleaks", "OAuth 2.0", "RGPD"],
+    "Frameworks et API": ["Laravel", "FastAPI", "React", "Vue.js", "Jetpack Compose", "API REST"],
+    "Qualité et DevOps": ["Docker", "GitHub Actions (CI/CD)", "Pest", "pytest", "PHPStan", "Git"],
   },
 } as const;
 

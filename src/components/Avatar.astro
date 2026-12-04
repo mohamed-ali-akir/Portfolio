@@ -1,11 +1,16 @@
 ---
 // Photo de profil si src/assets/photo.(jpg|png|webp) existe, sinon les initiales.
+// Les tailles passent par des classes et non par un attribut style, interdit par la CSP du site.
 import { Image } from "astro:assets";
 import { profil } from "../data/profil";
 interface Props {
-  taille?: number;
+  taille?: 140 | 200;
 }
-const { taille = 160 } = Astro.props;
+const { taille = 140 } = Astro.props;
+const dimensions = {
+  140: "h-[140px] w-[140px] text-[54px]",
+  200: "h-[200px] w-[200px] text-[77px]",
+}[taille];
 const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/photo.{jpg,jpeg,png,webp}", { eager: true });
 const photo = Object.values(photos)[0]?.default;
 ---
@@ -16,16 +21,17 @@ const photo = Object.values(photos)[0]?.default;
     alt={`Photo de ${profil.nom}`}
     width={taille}
     height={taille}
-    class="rounded-full object-cover ring-4 ring-accent-pale"
-    style={`width:${taille}px;height:${taille}px`}
+    class:list={["rounded-full object-cover ring-4 ring-accent-pale", dimensions]}
     loading="eager"
   />
 ) : (
   <div
     role="img"
     aria-label={`Initiales de ${profil.nom}`}
-    class="flex items-center justify-center rounded-full bg-accent font-bold text-sur-accent ring-4 ring-accent-pale"
-    style={`width:${taille}px;height:${taille}px;font-size:${taille / 2.6}px`}
+    class:list={[
+      "flex items-center justify-center rounded-full bg-accent font-bold text-sur-accent ring-4 ring-accent-pale",
+      dimensions,
+    ]}
   >
     {profil.initiales}
   </div>

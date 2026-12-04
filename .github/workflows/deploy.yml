@@ -9,10 +9,8 @@ on:
     - cron: "17 6 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Moindre privilège : aucun droit par défaut, chaque job déclare les siens.
+permissions: {}
 
 concurrency:
   group: pages
@@ -21,20 +19,35 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Ce job exécute le code des dépendances : il ne peut que lire le dépôt.
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Rien n'est publié si un contrôle échoue.
+      - name: Types (astro check)
+        run: npm run check
+      - name: Lint
+        run: npm run lint
+      - name: Aucune coordonnée personnelle dans les PDF
+        run: npm run test:pdf
       - run: npm run build
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npx playwright install --with-deps chromium
       - name: Tableau de synthèse en PDF
         run: npm run pdf
-      - uses: actions/configure-pages@v6
+      - name: Liens internes
+        run: npm run test:liens
+      - name: Politique de sécurité du contenu (CSP)
+        run: npm run test:csp
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -42,6 +55,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Seul ce job, qui n'exécute aucun code du dépôt, peut publier sur GitHub Pages.
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

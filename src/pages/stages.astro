@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import BadgeTechno from "../components/BadgeTechno.astro";
 import BadgeCompetence from "../components/BadgeCompetence.astro";
-import Texte from "../components/Texte.astro";
 import { competence } from "../data/competences";
 const stages = (await getCollection("stages")).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
@@ -28,7 +27,7 @@ const stages = (await getCollection("stages")).sort((a, b) => a.data.ordre - b.d
                   {s.data.entreprise}
                 </h2>
                 <p class="mt-1 text-doux">
-                  <Texte texte={s.data.poste} /> · {s.data.periode}
+                  {s.data.poste} · {s.data.periode}
                 </p>
               </div>
               {s.data.statut === "a-venir" && (
@@ -44,9 +43,7 @@ const stages = (await getCollection("stages")).sort((a, b) => a.data.ordre - b.d
                   {s.data.missions.map((m) => (
                     <li class="flex gap-3">
                       <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-                      <span>
-                        <Texte texte={m} />
-                      </span>
+                      <span>{m}</span>
                     </li>
                   ))}
                 </ul>
@@ -93,7 +90,7 @@ const stages = (await getCollection("stages")).sort((a, b) => a.data.ordre - b.d
     </ol>
     <p class="mt-8 text-sm text-doux">
       Les applications développées pendant le stage chez Nex Informatique appartiennent à l'entreprise : elles sont
-      décrites sans captures ni nom de client.
+      citées avec son accord et présentées sans captures d'écran.
     </p>
   </section>
 </Base>

@@ -29,7 +29,12 @@ const pages = await pagesHtml("dist");
 let erreurs = 0;
 for (const theme of ["light", "dark"]) {
   for (const largeur of [1280, 360]) {
-    const contexte = await navigateur.newContext({ colorScheme: theme, viewport: { width: largeur, height: 800 } });
+    // bypassCSP : la CSP du site bloquerait l'injection d'axe-core (c'est son rôle) ; `npm run test:csp` la teste à part.
+    const contexte = await navigateur.newContext({
+      colorScheme: theme,
+      viewport: { width: largeur, height: 800 },
+      bypassCSP: true,
+    });
     const page = await contexte.newPage();
     for (const chemin of pages) {
       await page.goto(url + chemin, { waitUntil: "networkidle" });

@@ -11,22 +11,28 @@ fonctionnalites:
   - "Validation humaine de chaque accroche, puis envoi depuis Gmail : 20 par jour au maximum, 1 à 3 minutes d'écart, jamais le week-end, une seule relance à 7 jours"
   - "Lecture des réponses en IMAP (lecture seule), tri des réponses automatiques et des adresses invalides, brouillon de réponse préparé dans Gmail"
   - "Suivi des candidatures en colonnes par glisser-déposer et statistiques en SVG (module Vue 3)"
+  - "Classifieur NLP des réponses de recruteurs (TF-IDF et régression logistique) : macro-F1 de 0,61 contre 0,27 pour les règles existantes, en validation croisée groupée sur 87 réponses réelles anonymisées"
   - "API REST versionnée /api/v1 (Sanctum) : pagination, droits par Policy, limite de 60 requêtes par minute"
-stack: [Laravel 13, Livewire 4, Flux UI, Vue 3, Tailwind CSS, MariaDB, SQLite, Sanctum, Fortify]
+stack:
+  [Laravel 13, Python, FastAPI, Docker, Livewire 4, Flux UI, Vue 3, Tailwind CSS, MariaDB, SQLite, Sanctum, Fortify]
 choixTechniques:
   - "Patron Strategy : le moteur des accroches (modèle sans IA, Groq, Ollama, Claude, Mistral) se choisit dans .env sans toucher au code"
+  - "Classifieur servi par un microservice FastAPI dockerisé, appelé par une file d'attente Laravel : prédiction en moins de 0,3 ms"
   - "File d'attente et planificateur Laravel : les envois sont espacés sans bloquer la page et tout se déclenche à heure fixe"
   - "MariaDB en production, SQLite en local : les mêmes tests passent sur les deux en CI, avec une migration des données sans perte"
 securite:
+  - "Audit OWASP Top 10 : 12 vulnérabilités notées en CVSS 3.1, 9 corrigées et couvertes par 68 tests"
+  - "Pipeline DevSecOps : Semgrep, OWASP ZAP, Gitleaks et audit des dépendances"
+  - "Réponses des recruteurs anonymisées avant l'entraînement du classifieur (RGPD vérifié), faille ReDoS corrigée"
   - "Chaque étudiant ne voit et ne modifie que ses propres candidatures (testé)"
   - "Mot de passe d'application Gmail stocké chiffré (cast encrypted), jamais affiché"
   - "Compte démo protégé par 4 verrous indépendants contre tout envoi, remis à zéro chaque nuit"
   - "Protection CSRF, mots de passe hachés, double authentification et clés d'accès (Fortify)"
 qualite:
-  - "Plus de 180 tests Pest (Gmail et IA simulés)"
+  - "Plus de 400 tests automatisés (Gmail et IA simulés)"
   - "PHPStan et Pint"
   - "CI GitHub Actions sur SQLite et MariaDB, déploiement automatique chez alwaysdata"
-testsAutomatises: 180
+testsAutomatises: 400
 depot: stagepilot
 liens:
   demo: https://akir.alwaysdata.net
@@ -54,11 +60,13 @@ competences:
   - code: B2.1
     preuve: "Application Laravel complète : Livewire, module Vue 3, API REST"
   - code: B2.2
-    preuve: "Évolutions successives couvertes par plus de 180 tests et une CI"
+    preuve: "Évolutions successives couvertes par plus de 400 tests et une CI"
   - code: B2.3
     preuve: "Modèle relationnel avec contraintes d'unicité, migrations, MariaDB et SQLite"
   - code: B3.1
-    preuve: "Cloisonnement des données par utilisateur, mot de passe Gmail chiffré"
+    preuve: "Cloisonnement des données par utilisateur, mot de passe Gmail chiffré, réponses anonymisées avant l'IA"
+  - code: B3.4
+    preuve: "Audit OWASP Top 10 noté en CVSS 3.1 et pipeline DevSecOps (Semgrep, OWASP ZAP, Gitleaks)"
   - code: B3.5
-    preuve: "CSRF, double authentification, Policies, limite de requêtes sur l'API"
+    preuve: "CSRF, double authentification, Policies, limite de requêtes sur l'API, 9 vulnérabilités corrigées et testées"
 ---
