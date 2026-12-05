@@ -15,6 +15,7 @@
     "pdf": "node scripts/generer-pdf.mjs",
     "test:a11y": "node scripts/verifier-accessibilite.mjs",
     "test:liens": "node scripts/verifier-liens.mjs",
+    "test:scripts": "node --test scripts/*.test.mjs",
     "test:pdf": "node scripts/verifier-pdf.mjs",
     "test:csp": "node scripts/verifier-csp.mjs",
     "og": "node scripts/generer-og.mjs",

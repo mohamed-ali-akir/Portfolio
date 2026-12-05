@@ -1,4 +1,5 @@
-# Contrôles qualité à chaque push et pull request : types, lint, build, liens, accessibilité, Lighthouse.
+# Contrôles qualité à chaque push et pull request : types, lint, build, liens, accessibilité, Lighthouse
+# (scores affichés dans le résumé du job, rapports complets en artefact).
 name: Qualité
 
 on:
@@ -12,10 +13,10 @@ jobs:
   qualite:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -35,6 +36,8 @@ jobs:
         run: npm run pdf
       - name: Aucune coordonnée personnelle dans les PDF
         run: npm run test:pdf
+      - name: Tests des scripts
+        run: npm run test:scripts
       - name: Liens internes
         run: npm run test:liens
       - name: Politique de sécurité du contenu (CSP)
@@ -46,3 +49,14 @@ jobs:
         run: |
           mkdir -p _lighthouse && cp -r dist _lighthouse/Portfolio
           npx --yes @lhci/cli@0.15.1 autorun
+      - name: Scores Lighthouse dans le résumé du job
+        if: ${{ !cancelled() }}
+        run: node scripts/resume-lighthouse.mjs
+      - name: Rapports Lighthouse (artefact)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rapports-lighthouse
+          path: .lighthouseci
+          if-no-files-found: ignore
+          retention-days: 30
