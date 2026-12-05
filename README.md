@@ -20,19 +20,19 @@ npm install
 npm run dev          # http://localhost:4321
 ```
 
-| Commande               | Rôle                                                                                          |
-| ---------------------- | --------------------------------------------------------------------------------------------- |
-| `npm run build`        | Construit le site dans `dist/`                                                                |
-| `npm run preview`      | Sert `dist/` en local (fonctionne **hors ligne** : plan B le jour de l'oral)                  |
-| `npm run pdf`          | Génère le tableau de synthèse PDF (`public/documents/tableau-de-synthese.pdf`) après un build |
-| `npm run verifier`     | Tout vérifier : types, lint, build, PDF, coordonnées, liens, CSP, accessibilité               |
-| `npm run test:pdf`     | Refuse tout PDF de `public/` qui contient un numéro de téléphone ou une adresse e-mail        |
-| `npm run test:csp`     | Ouvre chaque page dans Chromium : la politique de sécurité du contenu ne doit rien bloquer    |
-| `npm run test:a11y`    | axe-core (WCAG 2.2 AA) sur toutes les pages, thèmes clair et sombre, 1280 px et 360 px        |
-| `npm run test:scripts` | Tests unitaires des scripts (résumé Lighthouse)                                               |
-| `npm run test:liens`   | Liens internes, ancres et fichiers (`npm run test:liens:externes` pour les liens externes)    |
-| `npm run captures`     | Retélécharge les captures des projets depuis leurs dépôts GitHub                              |
-| `npm run og`           | Régénère l'image de partage `public/og.png`                                                   |
+| Commande               | Rôle                                                                                               |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `npm run build`        | Construit le site dans `dist/`                                                                     |
+| `npm run preview`      | Sert `dist/` en local (fonctionne **hors ligne** : plan B le jour de l'oral)                       |
+| `npm run pdf`          | Génère le tableau de synthèse PDF (`public/documents/tableau-de-synthese.pdf`) après un build      |
+| `npm run verifier`     | Tout vérifier : types, lint, build, PDF, coordonnées, tests des scripts, liens, CSP, accessibilité |
+| `npm run test:pdf`     | Refuse tout PDF de `public/` qui contient un numéro de téléphone ou une adresse e-mail             |
+| `npm run test:csp`     | Ouvre chaque page dans Chromium : la politique de sécurité du contenu ne doit rien bloquer         |
+| `npm run test:a11y`    | axe-core (WCAG 2.2 AA) sur toutes les pages, thèmes clair et sombre, 1280 px et 360 px             |
+| `npm run test:scripts` | Tests unitaires des scripts (résumé Lighthouse)                                                    |
+| `npm run test:liens`   | Liens internes, ancres et fichiers (`npm run test:liens:externes` pour les liens externes)         |
+| `npm run captures`     | Retélécharge les captures des projets depuis leurs dépôts GitHub                                   |
+| `npm run og`           | Régénère l'image de partage `public/og.png`                                                        |
 
 Les scripts qui ouvrent un navigateur utilisent Playwright : la première fois, lance `npx playwright install chromium`.
 

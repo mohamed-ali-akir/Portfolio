@@ -32,7 +32,7 @@ const etapes = [
     titre: "5. Contrôles et publication",
     fichiers: ".github/workflows/qualite.yml · deploy.yml",
     detail:
-      "Types, lint, liens, politique de sécurité du contenu, accessibilité (axe-core) et Lighthouse s'exécutent à chaque push. Seule une branche principale qui a tout passé est publiée sur GitHub Pages.",
+      "À chaque push (qualite.yml) : types, lint, format, liens, politique de sécurité du contenu (CSP), accessibilité (axe-core) et Lighthouse. Avant publication (deploy.yml) : types, lint, PDF, liens et CSP ; l'accessibilité et Lighthouse n'en font pas partie. Le déploiement sur GitHub Pages dépend de ses propres contrôles, pas de ceux de qualite.yml.",
   },
 ];
 

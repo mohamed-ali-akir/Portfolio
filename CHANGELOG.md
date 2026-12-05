@@ -15,4 +15,7 @@ l'étiquette sera posée par le propriétaire après fusion.
 
 ### Modifié
 
+- `npm run verifier` lance aussi `npm run test:scripts`, comme la CI.
+- Page « Comment ce site est construit » : l'étape 5 distingue les contrôles de `qualite.yml` (à chaque push) de ceux de `deploy.yml` (avant publication) ; l'ancien texte annonçait à tort axe-core et Lighthouse avant publication.
+
 - Actions du workflow de qualité épinglées par empreinte de commit.
