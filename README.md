@@ -6,6 +6,8 @@ Site personnel publié sur **https://mohamed-ali-akir.github.io/Portfolio/** : p
 Site statique construit avec **Astro**, **TypeScript** strict et **Tailwind CSS**, publié sur **GitHub Pages** par
 **GitHub Actions**. Aucun cookie, aucun traceur.
 
+[![Page d'accueil du portfolio : présentation, projets et accès aux sections du site](docs/captures/portfolio-accueil.png)](https://mohamed-ali-akir.github.io/Portfolio/)
+
 ## Démarrer
 
 Prérequis : Node.js 22.23.4 ou plus récent.
