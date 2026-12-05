@@ -46,9 +46,9 @@ qualite:
   - "Côté Android, la CI compile la version publiée et joue le parcours complet du technicien sur un émulateur, face au vrai serveur"
   - "Limites connues écrites dans le README, dont une évaluation chiffrée du tri par IA (82 % de bonnes catégories par mots-clés, 62 à 63 % pour deux petits modèles locaux)"
 testsAutomatises: 532
-depot: Triage-
+depot: triage
 liens:
-  code: https://github.com/mohamed-ali-akir/Triage-
+  code: https://github.com/mohamed-ali-akir/triage
 captures:
   - src: ../../assets/projets/triage/file-des-tickets.png
     alt: "File des tickets du technicien : filtres, statut, priorité, catégorie et technicien de chaque ticket, les tickets à trier en premier"
