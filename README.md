@@ -3,6 +3,9 @@
 Site personnel publié sur **https://mohamed-ali-akir.github.io/Portfolio/** : projets, grille des compétences du référentiel BTS SIO
 (option SLAM), stages, veille technologique, CV et contact.
 
+[![Qualité](https://github.com/mohamed-ali-akir/Portfolio/actions/workflows/qualite.yml/badge.svg)](https://github.com/mohamed-ali-akir/Portfolio/actions/workflows/qualite.yml)
+[![Déploiement](https://github.com/mohamed-ali-akir/Portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/mohamed-ali-akir/Portfolio/actions/workflows/deploy.yml)
+
 Site statique construit avec **Astro**, **TypeScript** strict et **Tailwind CSS**, publié sur **GitHub Pages** par
 **GitHub Actions**. Aucun cookie, aucun traceur.
 
@@ -17,18 +20,19 @@ npm install
 npm run dev          # http://localhost:4321
 ```
 
-| Commande             | Rôle                                                                                          |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| `npm run build`      | Construit le site dans `dist/`                                                                |
-| `npm run preview`    | Sert `dist/` en local (fonctionne **hors ligne** : plan B le jour de l'oral)                  |
-| `npm run pdf`        | Génère le tableau de synthèse PDF (`public/documents/tableau-de-synthese.pdf`) après un build |
-| `npm run verifier`   | Tout vérifier : types, lint, build, PDF, coordonnées, liens, CSP, accessibilité               |
-| `npm run test:pdf`   | Refuse tout PDF de `public/` qui contient un numéro de téléphone ou une adresse e-mail        |
-| `npm run test:csp`   | Ouvre chaque page dans Chromium : la politique de sécurité du contenu ne doit rien bloquer    |
-| `npm run test:a11y`  | axe-core (WCAG 2.2 AA) sur toutes les pages, thèmes clair et sombre, 1280 px et 360 px        |
-| `npm run test:liens` | Liens internes, ancres et fichiers (`npm run test:liens:externes` pour les liens externes)    |
-| `npm run captures`   | Retélécharge les captures des projets depuis leurs dépôts GitHub                              |
-| `npm run og`         | Régénère l'image de partage `public/og.png`                                                   |
+| Commande               | Rôle                                                                                               |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `npm run build`        | Construit le site dans `dist/`                                                                     |
+| `npm run preview`      | Sert `dist/` en local (fonctionne **hors ligne** : plan B le jour de l'oral)                       |
+| `npm run pdf`          | Génère le tableau de synthèse PDF (`public/documents/tableau-de-synthese.pdf`) après un build      |
+| `npm run verifier`     | Tout vérifier : types, lint, build, PDF, coordonnées, tests des scripts, liens, CSP, accessibilité |
+| `npm run test:pdf`     | Refuse tout PDF de `public/` qui contient un numéro de téléphone ou une adresse e-mail             |
+| `npm run test:csp`     | Ouvre chaque page dans Chromium : la politique de sécurité du contenu ne doit rien bloquer         |
+| `npm run test:a11y`    | axe-core (WCAG 2.2 AA) sur toutes les pages, thèmes clair et sombre, 1280 px et 360 px             |
+| `npm run test:scripts` | Tests unitaires des scripts (résumé Lighthouse)                                                    |
+| `npm run test:liens`   | Liens internes, ancres et fichiers (`npm run test:liens:externes` pour les liens externes)         |
+| `npm run captures`     | Retélécharge les captures des projets depuis leurs dépôts GitHub                                   |
+| `npm run og`           | Régénère l'image de partage `public/og.png`                                                        |
 
 Les scripts qui ouvrent un navigateur utilisent Playwright : la première fois, lance `npx playwright install chromium`.
 
@@ -77,7 +81,11 @@ Compétence encore sans preuve : **B1.1** (patrimoine informatique), prévue pen
    liens ou la CSP échouent.
 
 `.github/workflows/qualite.yml` vérifie chaque push : types, lint, format, build, PDF, coordonnées, liens, CSP,
-accessibilité et Lighthouse (seuil 95 sur les 4 scores).
+accessibilité et Lighthouse (seuil 95 sur les 4 scores). Les scores de chaque page sont affichés dans le résumé du job
+et les rapports Lighthouse complets sont publiés en artefact (`rapports-lighthouse`, conservé 30 jours).
+
+La chaîne de fabrication est expliquée, schéma à l'appui, sur la page « Comment ce site est construit » du site.
+Pour héberger sa propre copie : [docs/DEPLOIEMENT_DEMO.md](docs/DEPLOIEMENT_DEMO.md).
 
 ## Sécurité
 
