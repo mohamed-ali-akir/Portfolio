@@ -1,12 +1,14 @@
 ---
-import { lien as url } from "../lib/url";
-import { competence, type CodeCompetence } from "../data/competences";
+import { competence, libelle, type CodeCompetence } from "../data/competences";
+import { langue, lienL } from "../i18n/langue";
 interface Props {
   code: CodeCompetence;
   lien?: boolean;
 }
 const { code, lien = true } = Astro.props;
+const lang = langue(Astro.url);
 const c = competence(code);
+const texte = libelle(c, lang);
 const couleurs = {
   B1: "bg-b1-pale text-b1 border-b1/30",
   B2: "bg-b2-pale text-b2 border-b2/30",
@@ -16,13 +18,19 @@ const classes = `inline-flex items-center rounded-md border px-2 py-0.5 text-xs 
 ---
 
 {lien ? (
-  <a href={url(`/projets?competence=${code}`)} class={classes} title={c.libelle}>
+  <a href={lienL(lang, `/projets?competence=${code}`)} class={classes} title={texte}>
     {code}
-    <span class="sr-only"> : {c.libelle}</span>
+    <span class="sr-only">
+      {lang === "fr" ? " : " : ": "}
+      {texte}
+    </span>
   </a>
 ) : (
-  <span class={classes} title={c.libelle}>
+  <span class={classes} title={texte}>
     {code}
-    <span class="sr-only"> : {c.libelle}</span>
+    <span class="sr-only">
+      {lang === "fr" ? " : " : ": "}
+      {texte}
+    </span>
   </span>
 )}

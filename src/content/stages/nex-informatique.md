@@ -29,4 +29,21 @@ competences:
     preuve: "Modèles Eloquent et échanges de données en JSON"
   - code: B3.4
     preuve: "Gestion des droits dans l'application migrée"
+en:
+  poste: Web and mobile developer intern
+  periode: May 2026 – June 2026
+  missions:
+    - "Contributed, as part of a pair, to migrating a PHP business application to Laravel module by module (customers, invoices, quotes, stock, permissions): Eloquent models, controllers, routes, Blade views and permission management"
+    - "Took part in developing NexTel, an Android application (Kotlin, Jetpack Compose) that classifies employees' calls as business or personal and sends them as JSON to a Laravel API"
+    - "Adapted a WordPress plugin for AJAX lists and filters in production, making the sorting of heterogeneous tourism data reliable"
+  lienPublic: "Live site on which I adapted the lists and filters plugin"
+  preuves:
+    B1.2: "WordPress plugin made reliable in production"
+    B1.3: "Changes to a public tourism website"
+    B1.4: "Migration carried out module by module"
+    B1.5: "Adapted plugin made available in production"
+    B2.1: "Android application connected to a Laravel API"
+    B2.2: "Migration of a PHP business application to Laravel"
+    B2.3: "Eloquent models and data exchange in JSON"
+    B3.4: "Permission management in the migrated application"
 ---

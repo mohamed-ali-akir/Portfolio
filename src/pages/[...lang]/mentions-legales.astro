@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import EmailProtege from "../../components/EmailProtege.astro";
+import { profil } from "../../data/profil";
+import { cheminsLangues, langue } from "../../i18n/langue";
+
+export const getStaticPaths = cheminsLangues;
+const lang = langue(Astro.url);
+const t = {
+  fr: {
+    titre: "Mentions légales",
+    description: "Mentions légales et politique de confidentialité du portfolio de Mohamed-Ali Akir.",
+    editeur: "Éditeur",
+    editeurTexte: `Ce site est un portfolio personnel, édité par ${profil.nom}, étudiant. Contact :`,
+    hebergement: "Hébergement",
+    hebergementTexte:
+      "GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
+    donnees: "Données personnelles et cookies",
+    donneesTexte:
+      "Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience ni aucun traceur, et ne collecte aucune donnée par formulaire. Le choix du thème clair ou sombre est enregistré uniquement dans votre navigateur. L'hébergeur peut conserver des journaux techniques de connexion (adresse IP) pour assurer la sécurité du service.",
+    contenus: "Contenus",
+    contenusTexte:
+      "Les textes et captures présentent mes propres réalisations. Les marques citées (League of Legends, GitHub, Google…) appartiennent à leurs propriétaires.",
+  },
+  en: {
+    titre: "Legal notice",
+    description: "Legal notice and privacy policy of Mohamed-Ali Akir's portfolio.",
+    editeur: "Publisher",
+    editeurTexte: `This site is a personal portfolio published by ${profil.nom}, student. Contact:`,
+    hebergement: "Hosting",
+    hebergementTexte:
+      "GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
+    donnees: "Personal data and cookies",
+    donneesTexte:
+      "This site sets no cookies, uses no audience measurement tool or tracker, and collects no data through forms. Your choice of light or dark theme is stored only in your browser. The host may keep technical connection logs (IP address) to keep the service secure.",
+    contenus: "Content",
+    contenusTexte:
+      "The texts and screenshots present my own work. The brands mentioned (League of Legends, GitHub, Google…) belong to their respective owners.",
+  },
+}[lang];
+---
+
+<Base titre={t.titre} description={t.description}>
+  <section class="conteneur max-w-3xl space-y-8 py-14">
+    <h1 class="text-4xl">{t.titre}</h1>
+    <section>
+      <h2 class="text-xl">{t.editeur}</h2>
+      <p class="mt-2">
+        {t.editeurTexte} <EmailProtege />.
+      </p>
+    </section>
+    <section>
+      <h2 class="text-xl">{t.hebergement}</h2>
+      <p class="mt-2">{t.hebergementTexte}</p>
+    </section>
+    <section>
+      <h2 class="text-xl">{t.donnees}</h2>
+      <p class="mt-2">{t.donneesTexte}</p>
+    </section>
+    <section>
+      <h2 class="text-xl">{t.contenus}</h2>
+      <p class="mt-2">{t.contenusTexte}</p>
+    </section>
+  </section>
+</Base>

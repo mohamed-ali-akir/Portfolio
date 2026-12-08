@@ -2,16 +2,18 @@
 // L'adresse n'est jamais écrite en clair dans le HTML : elle est reconstruite en JavaScript.
 // Sans JavaScript, un texte lisible par un humain (mais pas par un robot simple) reste affiché.
 import { profil } from "../data/profil";
+import { langue } from "../i18n/langue";
 interface Props {
   classe?: string;
 }
 const { utilisateur, domaine } = profil.email;
 const code = btoa(`${utilisateur}|${domaine}`);
+const [arobase, point] = langue(Astro.url) === "fr" ? ["[arobase]", "[point]"] : ["[at]", "[dot]"];
 ---
 
 <span class:list={["email-protege", Astro.props.classe]} data-code={code}>
   <span class="email-repli">
-    {utilisateur} [arobase] {domaine.replace(".", " [point] ")}
+    {utilisateur} {arobase} {domaine.replace(".", ` ${point} `)}
   </span>
 </span>
 <script>

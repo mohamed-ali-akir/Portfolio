@@ -34,4 +34,25 @@ competences:
     preuve: "Application Electron reliée au client local et à des statistiques publiques"
   - code: B2.2
     preuve: "Maintenance évolutive suivie dans un journal des versions"
+en:
+  type: Personal project
+  resume: Desktop companion app for League of Legends (and Deadlock) that reads the client running on the PC, without an API key.
+  fonctionnalites:
+    - "Reads the account from the local client, without an API key or an account to create"
+    - "Per-champion statistics, mastery, today's session and progress calculation"
+    - "Draft advisor and automatic build (runes, items, spells) from public statistics, with a win rate made reliable by the Wilson bound"
+    - "Deadlock mode that activates when the game is launched"
+    - "Windows installer, launch at startup and automatic updates"
+  qualite:
+    - "Version 1.5.3 with a detailed changelog"
+    - "Releases published on GitHub Releases"
+  captures:
+    - "LoL Companion home page: session summary and account overview (fictitious account)"
+    - "Build tab: runes, items and spells recommended from public statistics"
+    - "Stats tab: per-champion statistics and play time"
+  preuves:
+    B1.2: "Fixes and improvements delivered in successive versions (1.5.0 to 1.5.3)"
+    B1.5: "Windows installer and automatic updates for users"
+    B2.1: "Electron application connected to the local client and to public statistics"
+    B2.2: "Evolutive maintenance tracked in a changelog"
 ---

@@ -42,4 +42,32 @@ competences:
     preuve: "Base SQLite avec contrainte d'unicité et migration de schéma"
   - code: B3.4
     preuve: "Requêtes paramétrées, protection XSS, secrets hors du code"
+en:
+  type: Automated technology watch
+  resume: Tool that collects artificial intelligence news for developers every day, has it summarised and scored by an AI, then publishes it on a website.
+  besoin: Keep up with AI news without reading dozens of sites by hand, while keeping verifiable sources.
+  fonctionnalites:
+    - "Collection of 16 RSS feeds twice a day, keyword filtering (regular expressions)"
+    - "Summary in French and a justified score from 1 to 5 by Google Gemini, with validation of the AI's answers"
+    - "Static site with instant search, filters by tag, score and period, and an output RSS feed"
+    - "Weekly digest “L'essentiel de la semaine” in 5 sourced points, with an anti-hallucination check"
+    - "Discord alerts for articles scored 4 and 5, favourites by reaction"
+  choixTechniques:
+    - "Pipeline in stages (collection, sorting, storage, publishing): each script has a single role"
+    - "RSS feeds rather than scraping: a stable format that sites allow"
+    - "Lightweight workflow every 5 minutes for favourites rather than a bot permanently connected on a paid server"
+  securite:
+    - "Parameterised SQL queries against SQL injection"
+    - "Text inserted with textContent, never innerHTML, against XSS"
+    - "No key in the code: GitHub secrets; Discord bot limited to 2 permissions (least privilege)"
+  qualite:
+    - "31 unittest tests run before each watch run: if a test fails, nothing is published"
+    - "4 GitHub Actions workflows"
+  preuves:
+    B1.3: "Public tech watch site and RSS feed that anyone can follow"
+    B1.5: "Service automated twice a day by GitHub Actions and published on GitHub Pages"
+    B1.6: "Technology watch maintained over time with a documented method"
+    B2.1: "Complete Python pipeline: collection, AI sorting, site with search"
+    B2.3: "SQLite database with uniqueness constraint and schema migration"
+    B3.4: "Parameterised queries, XSS protection, secrets kept out of the code"
 ---

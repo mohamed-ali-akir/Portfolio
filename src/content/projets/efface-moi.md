@@ -49,4 +49,36 @@ competences:
     preuve: "Protection SSRF et confidentialité des données (purge, suppression en cascade)"
   - code: B3.5
     preuve: "Sanctum SPA avec CSRF, autorisation OAuth minimale, analyse statique et 320 tests"
+en:
+  type: Project carried out as part of the BTS SIO SLAM
+  resume: Full-stack web application that helps a person get their personal data published online deleted, based on the GDPR.
+  besoin: Exercise one's right to erasure without knowing the law, that is, find the right organisation, write the right letter and track the legal deadline.
+  fonctionnalites:
+    - "4-step wizard: page address, organisation (detected, searched or created), data concerned, editable letter"
+    - "Erasure request (Art. 17) and objection (Art. 21), legal grounds suggested by fixed rules, without AI"
+    - "Sending from Gmail (OAuth 2.0, gmail.send permission only) or manual sending followed by confirmation"
+    - "Tracking of the one-month legal deadline (Art. 12.3), follow-up, CNIL complaint file as a PDF (Art. 77)"
+    - "Timestamped history of each request, never modified, driven by a state machine"
+    - "Version 2: “My data online” scanner, erasure check, rights of access, rectification and restriction"
+  choixTechniques:
+    - "Monorepo: Laravel REST API on one side, React application on the other"
+    - "Each real service (Gmail, web search) has a “fake” double for tests and the demo"
+    - "Laravel queue and scheduler for the automatic switch to “deadline exceeded”"
+  securite:
+    - "SSRF protection when reading pages: public IP addresses only, IP pinned against DNS rebinding, redirects checked one by one"
+    - "Privacy by design: data export in JSON, cascading account deletion, automatic purge after 12 months"
+    - "Sanctum authentication in SPA mode (cookies and CSRF)"
+  qualite:
+    - "279 Pest tests on the server side and 41 Vitest tests on the interface side, without network access"
+    - "Larastan level 6, Pint, ESLint, strict TypeScript"
+    - "GitHub Actions CI on SQLite and MySQL 8.4"
+  video: "Demo: entering the address, organisation detected, letter generated, sending, deadline exceeded, follow-up and CNIL complaint file"
+  preuves:
+    B1.4: "Project managed with a specification in two versions (V1 then V2)"
+    B1.5: "Documented production setup procedure and demo mode"
+    B2.1: "Full-stack application: Laravel API and React TypeScript interface"
+    B2.3: "Business state machine and timestamped history on MySQL"
+    B3.1: "Application dedicated to the right to erasure, designed with privacy by design"
+    B3.4: "SSRF protection and data confidentiality (purge, cascading deletion)"
+    B3.5: "Sanctum SPA with CSRF, minimal OAuth permission, static analysis and 320 tests"
 ---

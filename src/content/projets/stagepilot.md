@@ -69,4 +69,50 @@ competences:
     preuve: "Audit OWASP Top 10 noté en CVSS 3.1 et pipeline DevSecOps (Semgrep, OWASP ZAP, Gitleaks)"
   - code: B3.5
     preuve: "CSRF, double authentification, Policies, limite de requêtes sur l'API, 9 vulnérabilités corrigées et testées"
+en:
+  type: Personal project carried out during the BTS SIO SLAM
+  resume: Web application that automates a student's internship search, from finding companies to tracking replies.
+  besoin: Send dozens of personalised, honest applications without spending every evening on it, then track the replies without missing any.
+  fonctionnalites:
+    - "Search for companies in the sector within a given radius (public API recherche-entreprises.api.gouv.fr, filtered by NAF codes), along with their website and e-mail address"
+    - "Personalised opening line for each company, together with an excerpt copied from the website that the application finds on its own, and honesty rules"
+    - "Human approval of each opening line, then sending from Gmail: 20 per day at most, 1 to 3 minutes apart, never at weekends, a single follow-up after 7 days"
+    - "Reading replies over IMAP (read-only), sorting out automatic replies and invalid addresses, draft reply prepared in Gmail"
+    - "Application tracking in drag-and-drop columns and statistics drawn in SVG (Vue 3 module)"
+    - "NLP classifier for recruiters' replies (TF-IDF and logistic regression): macro-F1 of 0.61 versus 0.27 for the existing rules, with grouped cross-validation on 87 real anonymised replies"
+    - "Versioned REST API /api/v1 (Sanctum): pagination, permissions through Policies, limit of 60 requests per minute"
+  choixTechniques:
+    - "Strategy pattern: the engine for opening lines (model without AI, Groq, Ollama, Claude, Mistral) is chosen in .env without touching the code"
+    - "Classifier served by a dockerised FastAPI microservice, called from a Laravel queue: prediction in under 0.3 ms"
+    - "Laravel queue and scheduler: sending is spread out without blocking the page and everything runs at fixed times"
+    - "MariaDB in production, SQLite locally: the same tests pass on both in CI, with a lossless data migration"
+  securite:
+    - "OWASP Top 10 audit: 12 vulnerabilities rated with CVSS 3.1, 9 fixed and covered by 68 tests"
+    - "DevSecOps pipeline: Semgrep, OWASP ZAP, Gitleaks and dependency audit"
+    - "Recruiters' replies anonymised before training the classifier (GDPR checked), ReDoS vulnerability fixed"
+    - "Each student can only see and edit their own applications (tested)"
+    - "Gmail app password stored encrypted (encrypted cast), never displayed"
+    - "Demo account protected against any sending by 4 independent locks, reset every night"
+    - "CSRF protection, hashed passwords, two-factor authentication and passkeys (Fortify)"
+  qualite:
+    - "491 Pest tests, including 68 security tests (Gmail, AI and DNS simulated)"
+    - "PHPStan and Pint"
+    - "GitHub Actions CI on SQLite and MariaDB, automatic deployment to alwaysdata"
+  captures:
+    - "StagePilot dashboard: counters of applications to approve, ready, pending and of replies, with the log of the application's actions"
+    - "“To approve” screen: personalised opening lines to review, correct or discard before sending"
+    - "List of sent applications with their status"
+    - "Reply tracking in columns, movable by drag and drop (Vue 3 module)"
+    - "Application statistics drawn in SVG (Vue 3 module)"
+    - "StagePilot public home page with the “Try the demo” button"
+  preuves:
+    B1.3: "Application published online with a public demo, no sign-up needed"
+    B1.4: "Project carried out from needs analysis to deployment, with documented technical choices"
+    B1.5: "Put into production at alwaysdata with automatic deployment"
+    B2.1: "Complete Laravel application: Livewire, Vue 3 module, REST API"
+    B2.2: "Successive changes covered by more than 400 tests and CI"
+    B2.3: "Relational model with uniqueness constraints, migrations, MariaDB and SQLite"
+    B3.1: "Data isolated per user, Gmail password encrypted, replies anonymised before the AI"
+    B3.4: "OWASP Top 10 audit rated with CVSS 3.1 and DevSecOps pipeline (Semgrep, OWASP ZAP, Gitleaks)"
+    B3.5: "CSRF, two-factor authentication, Policies, API rate limiting, 9 vulnerabilities fixed and tested"
 ---

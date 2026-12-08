@@ -3,10 +3,12 @@
 // Les tailles passent par des classes et non par un attribut style, interdit par la CSP du site.
 import { Image } from "astro:assets";
 import { profil } from "../data/profil";
+import { langue } from "../i18n/langue";
 interface Props {
   taille?: 140 | 200;
 }
 const { taille = 140 } = Astro.props;
+const en = langue(Astro.url) === "en";
 const dimensions = {
   140: "h-[140px] w-[140px] text-[54px]",
   200: "h-[200px] w-[200px] text-[77px]",
@@ -18,7 +20,7 @@ const photo = Object.values(photos)[0]?.default;
 {photo ? (
   <Image
     src={photo}
-    alt={`Photo de ${profil.nom}`}
+    alt={en ? `Photo of ${profil.nom}` : `Photo de ${profil.nom}`}
     width={taille}
     height={taille}
     class:list={["rounded-full object-cover ring-4 ring-accent-pale", dimensions]}
@@ -27,7 +29,7 @@ const photo = Object.values(photos)[0]?.default;
 ) : (
   <div
     role="img"
-    aria-label={`Initiales de ${profil.nom}`}
+    aria-label={en ? `Initials of ${profil.nom}` : `Initiales de ${profil.nom}`}
     class:list={[
       "flex items-center justify-center rounded-full bg-accent font-bold text-sur-accent ring-4 ring-accent-pale",
       dimensions,

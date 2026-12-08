@@ -1,7 +1,8 @@
 // Construit la grille « compétences × réalisations » à partir des projets, des stages et du portfolio.
 // C'est la seule source de vérité : la page /competences et le PDF l'utilisent toutes les deux.
-import { getCollection } from "astro:content";
 import { competences, preuvesPortfolio, type CodeCompetence } from "../data/competences";
+import { lienL, type Langue } from "../i18n/langue";
+import { projets as lireProjets, stages as lireStages } from "./contenu";
 
 export interface Realisation {
   id: string;
@@ -16,28 +17,29 @@ export interface Cellule {
   prevue: boolean; // compétence prévue mais pas encore prouvée (stage à venir)
 }
 
-export async function realisations(): Promise<Realisation[]> {
-  const projets = (await getCollection("projets")).sort((a, b) => a.data.ordre - b.data.ordre);
-  const stages = (await getCollection("stages")).sort((a, b) => a.data.ordre - b.data.ordre);
+/** Réalisations dans la langue voulue ; `url` est déjà un lien complet (base et préfixe de langue). */
+export async function realisations(lang: Langue = "fr"): Promise<Realisation[]> {
+  const projets = await lireProjets(lang);
+  const stages = await lireStages(lang);
   return [
     ...projets.map((p) => ({
       id: p.id,
       titre: p.data.titre,
-      url: `/projets/${p.id}`,
+      url: lienL(lang, `/projets/${p.id}`),
       type: "projet" as const,
       aVenir: false,
     })),
     ...stages.map((s) => ({
       id: `stage-${s.id}`,
-      titre: `Stage ${s.data.entreprise.replace(/ \(.*\)$/, "")}`,
-      url: `/stages#${s.id}`,
+      titre: `${lang === "en" ? "Internship" : "Stage"} ${s.data.entreprise.replace(/ \(.*\)$/, "")}`,
+      url: lienL(lang, `/stages#${s.id}`),
       type: "stage" as const,
       aVenir: s.data.statut === "a-venir",
     })),
     {
       id: preuvesPortfolio.id,
-      titre: preuvesPortfolio.titre,
-      url: preuvesPortfolio.url,
+      titre: lang === "en" ? preuvesPortfolio.titreEn : preuvesPortfolio.titre,
+      url: lienL(lang, preuvesPortfolio.url),
       type: "portfolio",
       aVenir: false,
     },
@@ -45,9 +47,9 @@ export async function realisations(): Promise<Realisation[]> {
 }
 
 /** grille[code][idRealisation] = cellule */
-export async function grille(): Promise<Record<CodeCompetence, Record<string, Cellule>>> {
-  const projets = await getCollection("projets");
-  const stages = await getCollection("stages");
+export async function grille(lang: Langue = "fr"): Promise<Record<CodeCompetence, Record<string, Cellule>>> {
+  const projets = await lireProjets(lang);
+  const stages = await lireStages(lang);
   const resultat = {} as Record<CodeCompetence, Record<string, Cellule>>;
   for (const c of competences) resultat[c.code] = {};
 
@@ -58,7 +60,10 @@ export async function grille(): Promise<Record<CodeCompetence, Record<string, Ce
     for (const code of s.data.competencesPrevues) resultat[code][`stage-${s.id}`] ??= { preuve: null, prevue: true };
   }
   for (const code of preuvesPortfolio.competences)
-    resultat[code][preuvesPortfolio.id] = { preuve: preuvesPortfolio.detail[code] ?? "", prevue: false };
+    resultat[code][preuvesPortfolio.id] = {
+      preuve: (lang === "en" ? preuvesPortfolio.detailEn : preuvesPortfolio.detail)[code] ?? "",
+      prevue: false,
+    };
   return resultat;
 }
 

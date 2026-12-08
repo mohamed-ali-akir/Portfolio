@@ -43,4 +43,36 @@ competences:
     preuve: "Aucun pseudo conservé, données des joueurs jamais versionnées"
   - code: B3.5
     preuve: "API protégée par jeton, validation de toutes les entrées, modèles en JSON plutôt qu'en pickle"
+en:
+  type: Personal project
+  resume: League of Legends coach built on models trained on real ranked games. It diagnoses the player's weak points, puts a cost on each death and tracks their mistakes from one game to the next.
+  besoin: Know precisely what to improve after a game, with figures compared with players of the same rank and role, rather than generic advice.
+  fonctionnalites:
+    - "Diagnosis by rank and role: 3 priorities at most, kept only if the gap is clear and not due to chance"
+    - "Post-game report: each death classified (caught alone, gank, lost duel…) and costed in win-probability points, to the minute"
+    - "Measurable goals (for example farm per minute over the next 10 games), checked afterwards"
+    - "Comparison with the best players (Master and above) on the same champion, minute by minute, and analysis specific to junglers"
+    - "Tracking of mistakes from one game to the next, with a status for each (recurring, improving, fixed)"
+    - "Local API (FastAPI) used by the Coach tab of LoL Companion, MCP server for Claude, optional report written by an AI"
+  choixTechniques:
+    - "Collection through the Riot API: about 1,400 games per hour with a development key, lossless resumption after an interruption"
+    - "Models evaluated on games more recent than the training ones; the draft model is only saved if it beats a naive prediction"
+    - "A language model can add a short message, rejected if it contains a single number not found in the facts: figures never go through it"
+    - "Quality measured on 1,659 real ranked games: win probability correct 73.4% of the time versus 48.9% for the naive baseline"
+  securite:
+    - "Riot and language model keys in .env, never in Git or in logs"
+    - "No player names in the database: players are referred to by Riot's opaque identifier"
+    - "Local API protected by a token, checked before reading the request body (16 KB at most), Host header check"
+    - "Models saved as JSON rather than pickle, and all external data validated before use"
+  qualite:
+    - "321 pytest tests, without network access (Riot responses, LoL client and AI simulated)"
+    - "mypy in strict mode and ruff"
+    - "CI on Python 3.11 and 3.13, tests also on MariaDB and with pinned dependency versions"
+    - "Limitations written in the README: what has been verified on real data and what has not yet been"
+  preuves:
+    B2.1: "Complete Python application: collection, models, reports, command-line interface and local API"
+    B2.2: "Defects revealed by 1,659 real games fixed and documented, quality measured again at every training run"
+    B2.3: "SQLAlchemy database with Alembic migrations, on SQLite and MariaDB"
+    B3.1: "No player names kept, player data never versioned"
+    B3.5: "Token-protected API, validation of all inputs, models as JSON rather than pickle"
 ---

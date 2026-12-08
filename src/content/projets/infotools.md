@@ -59,4 +59,44 @@ competences:
     preuve: "Journal d'audit des écritures, des connexions et des accès refusés"
   - code: B3.5
     preuve: "Campagne de tests de sécurité (IDOR, injections SQL et LDAP, XSS, CSRF, débit) et 100 % du périmètre API couvert"
+en:
+  type: Second-year professional workshop (BTS SIO SLAM), mission 2 of a group project
+  resume: Web CRM for InfoTools' sales representatives. They track their customers, prospects and appointments, and sign in with their Active Directory account. The portal is complemented by a REST API for the mobile app.
+  besoin: Sales representatives and their manager need to track customers and appointments in one tool, with the company directory accounts and strict permissions (a sales representative only sees their own data).
+  fonctionnalites:
+    - "Sign-in through Active Directory (LDAPS or STARTTLS), restricted to the Sales and Managers groups, tested on a real domain controller (Samba AD)"
+    - "Appointments, customers and prospects: create, edit, delete, search and filter by status; history of past appointments"
+    - "Product catalogue and summary of a customer's purchases"
+    - "The manager sees everything and assigns each customer they create to a sales representative; a sales representative only sees their own data"
+    - "Audit log of creations, changes and deletions (values before and after), logins and denied access, with 3 analysis queries"
+    - "REST API v1 for the mobile app, with Sanctum tokens that expire after 8 hours"
+  choixTechniques:
+    - "The portal and the API share the same validation rules, permissions, business logic and auditing: only the response format changes (HTML or JSON)"
+    - "The directory sits behind an interface: real Active Directory or a simulated directory for development, forbidden in production"
+    - "Shared schema proposed to the group so that the four missions use a single MySQL database, with views for the C# application"
+  securite:
+    - "Password checked by Active Directory, never stored; LDAPS or STARTTLS mandatory outside the local machine"
+    - "IDOR protection through Policies on every action, denied access logged"
+    - "Rate limiting: 5 login attempts per minute per username, 60 API requests per minute"
+    - "HTTP security headers (CSP, HSTS, X-Frame-Options), “secure” session cookie in production"
+  qualite:
+    - "126 Pest tests: permissions (IDOR), validation (SQL and LDAP injection, XSS), rate limiting, CSRF, tokens, audit log"
+    - "100% coverage of the API scope set by the specification (requirement: 60%)"
+    - "GitHub Actions CI on SQLite and MySQL 8, with composer audit and Pint"
+    - "Screen-by-screen user documentation, technical documentation and security test execution report"
+  captures:
+    - "A sales representative's home page: her upcoming appointments, with buttons to edit or delete them"
+    - "The manager's home page: the whole team's upcoming appointments, with the sales representative for each"
+    - "A sales representative's list of customers and prospects"
+    - "Appointment creation form"
+    - "“Access denied” page when a sales representative tries to open another representative's data"
+    - "History of past appointments"
+  preuves:
+    B1.4: "Mission 2 of a group project: shared database schema proposed to the other missions, Gantt chart, quote and report templates"
+    B1.5: "Screen-by-screen user documentation and technical documentation for production setup"
+    B2.1: "Laravel web portal and REST API for the mobile app, with the same business rules"
+    B2.3: "MySQL database shared with the C# application, dedicated views and audit log analysis queries"
+    B3.3: "Access restricted to Active Directory groups, over LDAPS or STARTTLS, tested on a real domain controller"
+    B3.4: "Audit log of writes, logins and denied access"
+    B3.5: "Security test campaign (IDOR, SQL and LDAP injection, XSS, CSRF, rate limiting) and 100% of the API scope covered"
 ---
