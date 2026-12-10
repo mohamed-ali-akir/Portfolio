@@ -7,6 +7,9 @@ l'étiquette sera posée par le propriétaire après fusion.
 
 ### Ajouté
 
+- Projet invoice-ai (traitement de factures par OCR et LLM local, avec règles métier, audit de sécurité et banc
+  d'évaluation), désormais projet phare à la place de Warehouse Optimizer, qui reste dans la liste.
+- Projet InfoTools · site vitrine (mission 3 de l'atelier professionnel InfoTools, en binôme).
 - Version anglaise complète du site sous `/en/` : pages, fiches projets et stages, grille des compétences, profil. Bouton
   FR/EN dans l'en-tête, balises `hreflang`, `lang` et `og:locale` par langue, page 404 bilingue. Le build échoue si une
   traduction anglaise manque ou ne correspond plus au texte français. Les PDF (CV, tableau de synthèse) restent en français.

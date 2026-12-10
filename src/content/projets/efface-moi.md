@@ -1,6 +1,6 @@
 ---
 titre: Efface-moi
-ordre: 4
+ordre: 5
 phare: false
 type: Projet réalisé dans le cadre du BTS SIO SLAM
 resume: Application web full stack qui aide une personne à faire supprimer ses données personnelles publiées en ligne, en s'appuyant sur le RGPD.

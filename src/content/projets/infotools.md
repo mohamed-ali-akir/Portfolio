@@ -1,6 +1,6 @@
 ---
 titre: InfoTools
-ordre: 5
+ordre: 6
 phare: false
 type: Atelier professionnel de 2e année (BTS SIO SLAM), mission 2 d'un projet en groupe
 resume: CRM web des commerciaux d'InfoTools. Ils suivent leurs clients, prospects et rendez-vous, et se connectent avec leur compte Active Directory. Le portail est complété par une API REST pour l'application mobile.

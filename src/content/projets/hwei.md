@@ -1,6 +1,6 @@
 ---
 titre: Hwei
-ordre: 6
+ordre: 8
 phare: false
 type: Projet personnel
 resume: Assistant personnel IA pour PC et iPhone. On l'appelle d'un raccourci clavier ou à la voix, et une équipe d'agents IA gère l'agenda, les mails, les tâches et le PC. Toute action qui touche le monde extérieur attend une confirmation.
