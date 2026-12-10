@@ -6,7 +6,8 @@
         "/Portfolio/index.html",
         "/Portfolio/projets/index.html",
         "/Portfolio/projets/stagepilot/index.html",
-        "/Portfolio/competences/index.html"
+        "/Portfolio/competences/index.html",
+        "/Portfolio/en/index.html"
       ],
       "numberOfRuns": 3
     },

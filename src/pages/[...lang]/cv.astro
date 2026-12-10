@@ -1,30 +1,57 @@
 ---
-import { lien } from "../lib/url";
-import { getCollection } from "astro:content";
-import Base from "../layouts/Base.astro";
-import EmailProtege from "../components/EmailProtege.astro";
-import { profil } from "../data/profil";
-const stages = (await getCollection("stages")).sort((a, b) => b.data.ordre - a.data.ordre);
-const projets = (await getCollection("projets"))
-  .filter((p) => p.data.phare)
-  .sort((a, b) => a.data.ordre - b.data.ordre);
+import { lien } from "../../lib/url";
+import Base from "../../layouts/Base.astro";
+import EmailProtege from "../../components/EmailProtege.astro";
+import { profilL } from "../../data/profil";
+import { projets as lireProjets, stages as lireStages } from "../../lib/contenu";
+import { cheminsLangues, langue, lienL } from "../../i18n/langue";
+
+export const getStaticPaths = cheminsLangues;
+const lang = langue(Astro.url);
+const profil = profilL(lang);
+const t = {
+  fr: {
+    description:
+      "CV de Mohamed-Ali Akir, développeur full stack orienté IA et sécurité, en BTS SIO option SLAM, en recherche d'alternance.",
+    surtitre: "Curriculum vitæ",
+    pdf: "Télécharger le CV (PDF)",
+    note: "",
+    experience: "Expérience",
+    projets: "Projets",
+    techniques: "Compétences techniques",
+    formation: "Formation",
+    langues: "Langues",
+  },
+  en: {
+    description:
+      "CV of Mohamed-Ali Akir, full-stack developer focused on AI and security, BTS SIO SLAM student looking for a work-study position.",
+    surtitre: "Curriculum vitae",
+    pdf: "Download the CV (PDF, in French)",
+    note: "The PDF version of this CV is in French; this page is its English version.",
+    experience: "Experience",
+    projets: "Projects",
+    techniques: "Technical skills",
+    formation: "Education",
+    langues: "Languages",
+  },
+}[lang];
+const stages = (await lireStages(lang)).reverse();
+const projets = (await lireProjets(lang)).filter((p) => p.data.phare);
 ---
 
-<Base
-  titre="CV"
-  description="CV de Mohamed-Ali Akir, développeur full stack orienté IA et sécurité, en BTS SIO option SLAM, en recherche d'alternance."
->
+<Base titre="CV" description={t.description}>
   <section class="conteneur max-w-4xl py-14">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="surtitre">Curriculum vitæ</p>
+        <p class="surtitre">{t.surtitre}</p>
         <h1 class="mt-2 text-4xl">{profil.nom}</h1>
         <p class="mt-2 text-lg text-accent">{profil.objectif}</p>
       </div>
       <a href={lien(profil.cvPdf)} class="bouton bouton-principal" download>
-        Télécharger le CV (PDF)
+        {t.pdf}
       </a>
     </div>
+    {t.note && <p class="mt-3 text-sm text-doux">{t.note}</p>}
     <p class="mt-4 text-sm text-doux">
       {profil.ville} · <EmailProtege /> ·{" "}
       <a href={profil.github} rel="noopener noreferrer">
@@ -39,7 +66,7 @@ const projets = (await getCollection("projets"))
       {profil.accroche} {profil.recherche}
     </p>
 
-    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Expérience</h2>
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">{t.experience}</h2>
     <ul class="mt-6 space-y-6">
       {stages.map((s) => (
         <li>
@@ -71,12 +98,12 @@ const projets = (await getCollection("projets"))
       ))}
     </ul>
 
-    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Projets</h2>
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">{t.projets}</h2>
     <ul class="mt-6 space-y-4">
       {projets.map((p) => (
         <li>
           <h3 class="font-semibold">
-            <a href={lien(`/projets/${p.id}`)}>{p.data.titre}</a>{" "}
+            <a href={lienL(lang, `/projets/${p.id}`)}>{p.data.titre}</a>{" "}
             <span class="font-normal text-doux">· {p.data.stack.slice(0, 4).join(", ")}</span>
           </h3>
           <p class="mt-1 text-sm">{p.data.resume}</p>
@@ -84,7 +111,7 @@ const projets = (await getCollection("projets"))
       ))}
     </ul>
 
-    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Compétences techniques</h2>
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">{t.techniques}</h2>
     <dl class="mt-6 space-y-3 text-sm">
       {Object.entries(profil.competencesTechniques).map(([c, l]) => (
         <div class="sm:flex sm:gap-4">
@@ -94,7 +121,7 @@ const projets = (await getCollection("projets"))
       ))}
     </dl>
 
-    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Formation</h2>
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">{t.formation}</h2>
     <ul class="mt-6 space-y-2 text-sm">
       {profil.formation.map((f) => (
         <li class="flex flex-wrap justify-between gap-2">
@@ -106,7 +133,7 @@ const projets = (await getCollection("projets"))
       ))}
     </ul>
 
-    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">Langues</h2>
+    <h2 class="mt-12 border-b border-bordure pb-2 text-2xl">{t.langues}</h2>
     <p class="mt-6 text-sm">{profil.langues.map((l) => `${l.langue} ${l.niveau}`).join(" · ")}</p>
   </section>
 </Base>

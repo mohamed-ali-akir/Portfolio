@@ -1,21 +1,28 @@
 ---
-import { lien } from "../../lib/url";
-import { getCollection, type CollectionEntry } from "astro:content";
+import { lien } from "../../../lib/url";
+import type { CollectionEntry } from "astro:content";
 import { getImage } from "astro:assets";
-import Base from "../../layouts/Base.astro";
-import Galerie from "../../components/Galerie.astro";
-import BadgeTechno from "../../components/BadgeTechno.astro";
-import BadgeCompetence from "../../components/BadgeCompetence.astro";
-import { competence } from "../../data/competences";
-import { infosDepot } from "../../lib/github";
-import { dateFr } from "../../lib/texte";
+import Base from "../../../layouts/Base.astro";
+import Galerie from "../../../components/Galerie.astro";
+import BadgeTechno from "../../../components/BadgeTechno.astro";
+import BadgeCompetence from "../../../components/BadgeCompetence.astro";
+import { competence, libelle } from "../../../data/competences";
+import { infosDepot } from "../../../lib/github";
+import { projets as lireProjets } from "../../../lib/contenu";
+import { formaterDate, langue, langues, lienL } from "../../../i18n/langue";
 
 export async function getStaticPaths() {
-  const projets = (await getCollection("projets")).sort((a, b) => a.data.ordre - b.data.ordre);
-  return projets.map((projet, i) => ({
-    params: { id: projet.id },
-    props: { projet, precedent: projets[i - 1], suivant: projets[i + 1] },
-  }));
+  const chemins = [];
+  for (const lang of langues) {
+    const projets = await lireProjets(lang);
+    chemins.push(
+      ...projets.map((projet, i) => ({
+        params: { lang: lang === "fr" ? undefined : lang, id: projet.id },
+        props: { projet, precedent: projets[i - 1], suivant: projets[i + 1] },
+      })),
+    );
+  }
+  return chemins;
 }
 interface Props {
   projet: CollectionEntry<"projets">;
@@ -23,29 +30,80 @@ interface Props {
   suivant: CollectionEntry<"projets"> | undefined;
 }
 const { projet, precedent, suivant } = Astro.props;
+const lang = langue(Astro.url);
+const t = {
+  fr: {
+    demo: "Essayer la démo",
+    site: "Voir le site",
+    telecharger: "Télécharger",
+    code: "Code sur GitHub",
+    flux: "Flux RSS",
+    choix: "Choix techniques",
+    securite: "Sécurité",
+    qualite: "Tests et qualité",
+    ariane: "Fil d'Ariane",
+    projets: "Projets",
+    besoin: "Le besoin",
+    fonctionnalites: "Ce que fait l'application",
+    demonstration: "Démonstration",
+    captures: "Captures d'écran",
+    competences: "Compétences du référentiel mobilisées",
+    fiche: "Fiche technique",
+    github: "Sur GitHub",
+    langages: "Langages principaux",
+    miseAJour: "Dernière mise à jour",
+    autres: "Autres projets",
+    precedent: "← Projet précédent",
+    suivant: "Projet suivant →",
+  },
+  en: {
+    demo: "Try the demo",
+    site: "Visit the site",
+    telecharger: "Download",
+    code: "Code on GitHub",
+    flux: "RSS feed",
+    choix: "Technical choices",
+    securite: "Security",
+    qualite: "Testing and quality",
+    ariane: "Breadcrumb",
+    projets: "Projects",
+    besoin: "The need",
+    fonctionnalites: "What the application does",
+    demonstration: "Demo",
+    captures: "Screenshots",
+    competences: "Framework skills demonstrated",
+    fiche: "Technical sheet",
+    github: "On GitHub",
+    langages: "Main languages",
+    miseAJour: "Last updated",
+    autres: "Other projects",
+    precedent: "← Previous project",
+    suivant: "Next project →",
+  },
+}[lang];
 const d = projet.data;
 const github = d.depot ? await infosDepot(d.depot) : null;
 const apercuVideo = d.video ? await getImage({ src: d.video.apercu, format: "webp", width: 1100 }) : null;
 const liens = [
-  d.liens.demo && { href: d.liens.demo, label: "Essayer la démo", principal: true },
-  d.liens.site && { href: d.liens.site, label: "Voir le site", principal: true },
-  d.liens.telechargement && { href: d.liens.telechargement, label: "Télécharger", principal: !d.liens.demo },
-  d.liens.code && { href: d.liens.code, label: "Code sur GitHub", principal: false },
-  d.liens.fluxRss && { href: d.liens.fluxRss, label: "Flux RSS", principal: false },
+  d.liens.demo && { href: d.liens.demo, label: t.demo, principal: true },
+  d.liens.site && { href: d.liens.site, label: t.site, principal: true },
+  d.liens.telechargement && { href: d.liens.telechargement, label: t.telecharger, principal: !d.liens.demo },
+  d.liens.code && { href: d.liens.code, label: t.code, principal: false },
+  d.liens.fluxRss && { href: d.liens.fluxRss, label: t.flux, principal: false },
 ].filter((l): l is { href: string; label: string; principal: boolean } => Boolean(l));
 const sections = [
-  { titre: "Choix techniques", items: d.choixTechniques },
-  { titre: "Sécurité", items: d.securite },
-  { titre: "Tests et qualité", items: d.qualite },
+  { titre: t.choix, items: d.choixTechniques },
+  { titre: t.securite, items: d.securite },
+  { titre: t.qualite, items: d.qualite },
 ].filter((s) => s.items.length > 0);
 ---
 
 <Base titre={d.titre} description={d.resume}>
   <article class="conteneur py-14">
-    <nav aria-label="Fil d'Ariane" class="text-sm text-doux">
+    <nav aria-label={t.ariane} class="text-sm text-doux">
       <ol class="flex gap-2">
         <li>
-          <a href={lien("/projets")}>Projets</a>
+          <a href={lienL(lang, "/projets")}>{t.projets}</a>
         </li>
         <li aria-hidden="true">/</li>
         <li aria-current="page">{d.titre}</li>
@@ -77,14 +135,14 @@ const sections = [
         {d.besoin && (
           <section aria-labelledby="besoin">
             <h2 id="besoin" class="text-2xl">
-              Le besoin
+              {t.besoin}
             </h2>
             <p class="mt-3">{d.besoin}</p>
           </section>
         )}
         <section aria-labelledby="fonctionnalites">
           <h2 id="fonctionnalites" class="text-2xl">
-            Ce que fait l'application
+            {t.fonctionnalites}
           </h2>
           <ul class="mt-4 space-y-2">
             {d.fonctionnalites.map((f) => (
@@ -98,7 +156,7 @@ const sections = [
         {(d.captures.length > 0 || d.video) && (
           <section aria-labelledby="captures">
             <h2 id="captures" class="text-2xl">
-              {d.video ? "Démonstration" : "Captures d'écran"}
+              {d.video ? t.demonstration : t.captures}
             </h2>
             <div class="mt-4">
               {d.video && (
@@ -129,10 +187,10 @@ const sections = [
               {s.titre}
             </h2>
             <ul class="mt-4 space-y-2">
-              {s.items.map((t) => (
+              {s.items.map((item) => (
                 <li class="flex gap-3">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-                  <span>{t}</span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
@@ -140,7 +198,7 @@ const sections = [
         ))}
         <section aria-labelledby="competences">
           <h2 id="competences" class="text-2xl">
-            Compétences du référentiel mobilisées
+            {t.competences}
           </h2>
           <ul class="mt-4 divide-y divide-bordure rounded-xl border border-bordure bg-surface">
             {d.competences.map((c) => (
@@ -149,7 +207,7 @@ const sections = [
                   <BadgeCompetence code={c.code} />
                 </span>
                 <span>
-                  <span class="font-semibold">{competence(c.code).libelle}.</span>{" "}
+                  <span class="font-semibold">{libelle(competence(c.code), lang)}.</span>{" "}
                   <span class="text-doux">{c.preuve}.</span>
                 </span>
               </li>
@@ -158,29 +216,29 @@ const sections = [
         </section>
       </div>
 
-      <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label="Fiche technique">
+      <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start" aria-label={t.fiche}>
         <div class="carte p-5">
           <h2 class="text-sm font-semibold tracking-wide text-doux uppercase">Stack</h2>
           <ul class="mt-3 flex flex-wrap gap-1.5">
-            {d.stack.map((t) => (
+            {d.stack.map((nom) => (
               <li>
-                <BadgeTechno nom={t} />
+                <BadgeTechno nom={nom} />
               </li>
             ))}
           </ul>
         </div>
         {github && (
           <div class="carte p-5 text-sm">
-            <h2 class="text-sm font-semibold tracking-wide text-doux uppercase">Sur GitHub</h2>
+            <h2 class="text-sm font-semibold tracking-wide text-doux uppercase">{t.github}</h2>
             <dl class="mt-3 space-y-2">
               <div>
-                <dt class="text-doux">Langages principaux</dt>
+                <dt class="text-doux">{t.langages}</dt>
                 <dd>{github.langages.join(", ")}</dd>
               </div>
               <div>
-                <dt class="text-doux">Dernière mise à jour</dt>
+                <dt class="text-doux">{t.miseAJour}</dt>
                 <dd>
-                  <time datetime={github.dernierPush.toISOString()}>{dateFr(github.dernierPush)}</time>
+                  <time datetime={github.dernierPush.toISOString()}>{formaterDate(lang, github.dernierPush)}</time>
                 </dd>
               </div>
             </dl>
@@ -189,18 +247,18 @@ const sections = [
       </aside>
     </div>
 
-    <nav aria-label="Autres projets" class="mt-16 grid gap-4 border-t border-bordure pt-8 sm:grid-cols-2">
+    <nav aria-label={t.autres} class="autres-projets mt-16 grid gap-4 border-t border-bordure pt-8 sm:grid-cols-2">
       {precedent ? (
-        <a href={lien(`/projets/${precedent.id}`)} class="carte p-4 no-underline hover:border-accent">
-          <span class="block text-sm text-doux">← Projet précédent</span>
+        <a href={lienL(lang, `/projets/${precedent.id}`)} class="carte p-4 no-underline hover:border-accent">
+          <span class="block text-sm text-doux">{t.precedent}</span>
           <span class="font-semibold text-texte">{precedent.data.titre}</span>
         </a>
       ) : (
         <span></span>
       )}
       {suivant && (
-        <a href={lien(`/projets/${suivant.id}`)} class="carte p-4 text-right no-underline hover:border-accent">
-          <span class="block text-sm text-doux">Projet suivant →</span>
+        <a href={lienL(lang, `/projets/${suivant.id}`)} class="carte p-4 text-right no-underline hover:border-accent">
+          <span class="block text-sm text-doux">{t.suivant}</span>
           <span class="font-semibold text-texte">{suivant.data.titre}</span>
         </a>
       )}
@@ -212,7 +270,7 @@ const sections = [
   @media print {
     header.sticky,
     footer,
-    nav[aria-label="Autres projets"],
+    .autres-projets,
     .bascule-theme,
     video {
       display: none !important;

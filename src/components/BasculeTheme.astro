@@ -1,11 +1,14 @@
 ---
 // Bouton clair / sombre. Le choix est mémorisé dans localStorage (protégé par try/catch).
+// Les libellés suivent la langue de la page (attribut lang de <html>).
+import { langue } from "../i18n/langue";
+const libelle = langue(Astro.url) === "fr" ? "Activer le mode sombre" : "Switch to dark mode";
 ---
 
 <button
   type="button"
   class="bascule-theme rounded-lg p-2 text-doux hover:bg-surface-2 hover:text-texte"
-  aria-label="Activer le mode sombre"
+  aria-label={libelle}
   aria-pressed="false"
 >
   <svg
@@ -32,6 +35,10 @@
 </button>
 <script>
   const racine = document.documentElement;
+  const libelles =
+    racine.lang === "en"
+      ? { clair: "Switch to light mode", sombre: "Switch to dark mode" }
+      : { clair: "Activer le mode clair", sombre: "Activer le mode sombre" };
   const sombre = () =>
     racine.dataset["theme"] === "dark" ||
     (!racine.dataset["theme"] && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -39,7 +46,7 @@
     for (const b of document.querySelectorAll<HTMLButtonElement>(".bascule-theme")) {
       const s = sombre();
       b.setAttribute("aria-pressed", String(s));
-      b.setAttribute("aria-label", s ? "Activer le mode clair" : "Activer le mode sombre");
+      b.setAttribute("aria-label", s ? libelles.clair : libelles.sombre);
       b.querySelector(".icone-lune")?.classList.toggle("hidden", s);
       b.querySelector(".icone-soleil")?.classList.toggle("hidden", !s);
     }

@@ -1,5 +1,5 @@
 ---
-import { lien } from "../lib/url";
+import { langue, lienL } from "../i18n/langue";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import BadgeTechno from "./BadgeTechno.astro";
@@ -10,6 +10,7 @@ interface Props {
 }
 const { projet, titreNiveau = "h3" } = Astro.props;
 const { data } = projet;
+const lang = langue(Astro.url);
 const visuel = data.captures[0]?.src ?? data.video?.apercu;
 const Titre = titreNiveau;
 const blocs = [...new Set(data.competences.map((c) => c.code.slice(0, 2)))];
@@ -45,21 +46,21 @@ const blocs = [...new Set(data.competences.map((c) => c.code.slice(0, 2)))];
     <p class="text-xs font-semibold tracking-wide text-doux uppercase">{data.type}</p>
     <Titre class="text-lg">
       <a
-        href={lien(`/projets/${projet.id}`)}
+        href={lienL(lang, `/projets/${projet.id}`)}
         class="text-texte no-underline after:absolute after:inset-0 hover:text-accent"
       >
         {data.titre}
       </a>
     </Titre>
     <p class="text-sm text-doux">{data.resume}</p>
-    <ul class="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Technologies">
+    <ul class="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label={lang === "fr" ? "Technologies" : "Technologies used"}>
       {data.stack.slice(0, 5).map((t) => (
         <li>
           <BadgeTechno nom={t} />
         </li>
       ))}
     </ul>
-    <ul class="flex flex-wrap gap-1.5" aria-label="Compétences du référentiel">
+    <ul class="flex flex-wrap gap-1.5" aria-label={lang === "fr" ? "Compétences du référentiel" : "Framework skills"}>
       {data.competences.map((c) => (
         <li>
           <BadgeCompetence code={c.code} lien={false} />

@@ -7,6 +7,9 @@ l'étiquette sera posée par le propriétaire après fusion.
 
 ### Ajouté
 
+- Version anglaise complète du site sous `/en/` : pages, fiches projets et stages, grille des compétences, profil. Bouton
+  FR/EN dans l'en-tête, balises `hreflang`, `lang` et `og:locale` par langue, page 404 bilingue. Le build échoue si une
+  traduction anglaise manque ou ne correspond plus au texte français. Les PDF (CV, tableau de synthèse) restent en français.
 - Page « Comment ce site est construit » (schéma de la chaîne données Zod → pages → grille → PDF → contrôles), liée depuis le pied de page.
 - Badges « Qualité » et « Déploiement » dans le README.
 - Scores Lighthouse affichés dans le résumé du job de qualité, rapports complets publiés en artefact.

@@ -1,0 +1,99 @@
+---
+import { lien } from "../../lib/url";
+import Base from "../../layouts/Base.astro";
+import { cheminsLangues, langue } from "../../i18n/langue";
+
+export const getStaticPaths = cheminsLangues;
+const lang = langue(Astro.url);
+const t = {
+  fr: {
+    description:
+      "Documents à télécharger : tableau de synthèse BTS SIO, CV et documentation technique des projets de Mohamed-Ali Akir.",
+    surtitre: "Ressources",
+    aTelecharger: "À télécharger",
+    telecharger: "Télécharger",
+    documentation: "Documentation technique des projets",
+    documents: [
+      {
+        titre: "Tableau de synthèse des réalisations",
+        detail: "PDF généré à partir de la grille des compétences",
+        href: "/documents/tableau-de-synthese.pdf",
+      },
+      { titre: "Curriculum vitæ", detail: "PDF", href: "/cv.pdf" },
+    ],
+    liens: [
+      "StagePilot : README et documentation de l'API",
+      "Efface-moi : README, architecture et cahier des charges V2",
+      "Veille IA : README et méthodologie",
+      "Triage : cahier des charges, architecture, sécurité et RGPD",
+    ],
+  },
+  en: {
+    description:
+      "Documents to download: BTS SIO summary table, CV and technical documentation of Mohamed-Ali Akir's projects.",
+    surtitre: "Resources",
+    aTelecharger: "Downloads",
+    telecharger: "Download",
+    documentation: "Technical documentation of the projects",
+    documents: [
+      {
+        titre: "Summary table of my work (BTS SIO)",
+        detail: "PDF generated from the skills grid, in French",
+        href: "/documents/tableau-de-synthese.pdf",
+      },
+      { titre: "Curriculum vitae", detail: "PDF, in French", href: "/cv.pdf" },
+    ],
+    liens: [
+      "StagePilot: README and API documentation",
+      "Efface-moi: README, architecture and V2 specifications",
+      "Veille IA: README and methodology",
+      "Triage: specifications, architecture, security and GDPR",
+    ],
+  },
+}[lang];
+
+const adresses = [
+  "https://github.com/mohamed-ali-akir/stagepilot#readme",
+  "https://github.com/mohamed-ali-akir/efface-moi#readme",
+  "https://github.com/mohamed-ali-akir/veille-ia#readme",
+  "https://github.com/mohamed-ali-akir/triage/tree/main/docs",
+];
+const liensDocumentation = adresses.map((href, i) => ({ href, titre: t.liens[i] }));
+---
+
+<Base titre="Documents" description={t.description}>
+  <section class="conteneur py-14">
+    <p class="surtitre">{t.surtitre}</p>
+    <h1 class="mt-2 text-4xl">Documents</h1>
+
+    <h2 class="mt-10 text-2xl">{t.aTelecharger}</h2>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+      {t.documents.map((d) => (
+        <li class="carte flex items-center justify-between gap-4 p-5">
+          <div>
+            <p class="font-semibold">{d.titre}</p>
+            <p class="text-sm text-doux">{d.detail}</p>
+          </div>
+          <a href={lien(d.href)} class="bouton bouton-secondaire shrink-0" download>
+            {t.telecharger}
+            <span class="sr-only">
+              {lang === "fr" ? " : " : ": "}
+              {d.titre}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mt-12 text-2xl">{t.documentation}</h2>
+    <ul class="mt-4 space-y-2">
+      {liensDocumentation.map((l) => (
+        <li>
+          <a href={l.href} rel="noopener noreferrer">
+            {l.titre} ↗
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

@@ -1,5 +1,6 @@
 ---
-import { lien, sansBase } from "../lib/url";
+import { lien } from "../lib/url";
+import { cheminNeutre, langue, lienL, localeOg } from "../i18n/langue";
 import "../styles/global.css";
 import { profil } from "../data/profil";
 import BasculeTheme from "../components/BasculeTheme.astro";
@@ -10,37 +11,80 @@ interface Props {
   impression?: boolean; // page sans en-tête ni pied (fabrication du PDF)
 }
 const { titre, description, impression = false } = Astro.props;
-const titreComplet = titre === profil.nom ? `${profil.nom} · Portfolio BTS SIO SLAM` : `${titre} · ${profil.nom}`;
+const lang = langue(Astro.url);
+const t = {
+  fr: {
+    portfolio: "Portfolio BTS SIO SLAM",
+    siteOg: `Portfolio de ${profil.nom}`,
+    navigation: ["Projets", "Compétences", "Stages", "Veille", "À propos", "Contact"],
+    accueil: "Accueil",
+    allerAuContenu: "Aller au contenu",
+    cv: "Mon CV",
+    navPrincipale: "Navigation principale",
+    navMobile: "Navigation mobile",
+    menu: "Menu",
+    documents: "Documents",
+    construction: "Comment ce site est construit",
+    mentions: "Mentions légales",
+    autreLangue: { code: "EN", libelle: "English version", hreflang: "en" },
+  },
+  en: {
+    portfolio: "Software developer portfolio",
+    siteOg: `${profil.nom} · Portfolio`,
+    navigation: ["Projects", "Skills", "Internships", "Tech watch", "About", "Contact"],
+    accueil: "Home",
+    allerAuContenu: "Skip to content",
+    cv: "My CV",
+    navPrincipale: "Main navigation",
+    navMobile: "Mobile navigation",
+    menu: "Menu",
+    documents: "Documents",
+    construction: "How this site is built",
+    mentions: "Legal notice",
+    autreLangue: { code: "FR", libelle: "Version française", hreflang: "fr" },
+  },
+}[lang];
+const titreComplet = titre === profil.nom ? `${profil.nom} · ${t.portfolio}` : `${titre} · ${profil.nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site);
 const imageOg = new URL(lien("/og.png"), Astro.site);
-const chemin = sansBase(Astro.url.pathname);
-const navigation = [
-  { href: "/projets", label: "Projets" },
-  { href: "/competences", label: "Compétences" },
-  { href: "/stages", label: "Stages" },
-  { href: "/veille", label: "Veille" },
-  { href: "/a-propos", label: "À propos" },
-  { href: "/contact", label: "Contact" },
-];
+const chemin = cheminNeutre(Astro.url.pathname);
+// La page 404 et la page d'impression n'existent qu'en un exemplaire : pas de lien vers une traduction.
+const traduite = !impression && chemin !== "/404";
+const versions = {
+  fr: new URL(lienL("fr", chemin), Astro.site),
+  en: new URL(lienL("en", chemin), Astro.site),
+};
+const lienAutreLangue = lienL(lang === "fr" ? "en" : "fr", chemin);
+const navigation = ["/projets", "/competences", "/stages", "/veille", "/a-propos", "/contact"].map((href, i) => ({
+  href,
+  label: t.navigation[i],
+}));
 const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`);
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonique} />
+    {traduite && (
+      <>
+        <link rel="alternate" hreflang="fr" href={versions.fr} />
+        <link rel="alternate" hreflang="en" href={versions.en} />
+        <link rel="alternate" hreflang="x-default" href={versions.fr} />
+      </>
+    )}
     <link rel="icon" href={lien("/favicon.svg")} type="image/svg+xml" />
     <link rel="sitemap" href={lien("/sitemap-index.xml")} />
     <meta name="author" content={profil.nom} />
     <meta name="theme-color" content="#1a6670" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content={`Portfolio de ${profil.nom}`} />
+    <meta property="og:locale" content={localeOg[lang]} />
+    <meta property="og:site_name" content={t.siteOg} />
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonique} />
@@ -66,23 +110,23 @@ const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`)
           href="#contenu"
           class="sr-only z-50 rounded-lg bg-accent px-4 py-2 text-sur-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
-          Aller au contenu
+          {t.allerAuContenu}
         </a>
         <header class="sticky top-0 z-40 border-b border-bordure bg-fond/90 backdrop-blur">
           <div class="conteneur flex h-16 items-center justify-between gap-4">
             <a
-              href={lien("/")}
+              href={lienL(lang, "/")}
               class="font-bold text-texte no-underline hover:text-accent"
               aria-current={chemin === "/" ? "page" : undefined}
             >
               {profil.nom}
             </a>
-            <nav aria-label="Navigation principale" class="hidden lg:block">
+            <nav aria-label={t.navPrincipale} class="hidden lg:block">
               <ul class="flex items-center gap-1">
                 {navigation.map((l) => (
                   <li>
                     <a
-                      href={lien(l.href)}
+                      href={lienL(lang, l.href)}
                       aria-current={actif(l.href) ? "page" : undefined}
                       class:list={[
                         "rounded-lg px-3 py-2 text-sm font-medium no-underline hover:bg-surface-2 hover:text-texte",
@@ -96,14 +140,26 @@ const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`)
               </ul>
             </nav>
             <div class="flex items-center gap-1">
-              <a href={lien("/cv")} class="bouton bouton-principal hidden sm:inline-flex">
-                Mon CV
+              <a href={lienL(lang, "/cv")} class="bouton bouton-principal hidden sm:inline-flex">
+                {t.cv}
               </a>
+              {traduite && (
+                <a
+                  href={lienAutreLangue}
+                  hreflang={t.autreLangue.hreflang}
+                  lang={t.autreLangue.hreflang}
+                  title={t.autreLangue.libelle}
+                  class="rounded-lg px-2 py-2 font-mono text-sm font-semibold text-doux no-underline hover:bg-surface-2 hover:text-texte"
+                >
+                  {t.autreLangue.code}
+                  <span class="sr-only"> · {t.autreLangue.libelle}</span>
+                </a>
+              )}
               <BasculeTheme />
               <details class="menu-mobile relative lg:hidden">
                 <summary
                   class="cursor-pointer list-none rounded-lg p-2 text-doux hover:bg-surface-2 hover:text-texte"
-                  aria-label="Menu"
+                  aria-label={t.menu}
                 >
                   <svg
                     class="h-6 w-6"
@@ -116,12 +172,12 @@ const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`)
                     <path d="M4 6h16M4 12h16M4 18h16" />
                   </svg>
                 </summary>
-                <nav aria-label="Navigation mobile" class="carte absolute right-0 mt-2 w-56 p-2 shadow-lg">
+                <nav aria-label={t.navMobile} class="carte absolute right-0 mt-2 w-56 p-2 shadow-lg">
                   <ul>
-                    {[{ href: "/", label: "Accueil" }, ...navigation, { href: "/cv", label: "Mon CV" }].map((l) => (
+                    {[{ href: "/", label: t.accueil }, ...navigation, { href: "/cv", label: t.cv }].map((l) => (
                       <li>
                         <a
-                          href={lien(l.href)}
+                          href={lienL(lang, l.href)}
                           aria-current={(l.href === "/" ? chemin === "/" : actif(l.href)) ? "page" : undefined}
                           class="block rounded-lg px-3 py-2 text-texte no-underline hover:bg-surface-2"
                         >
@@ -144,7 +200,8 @@ const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`)
       <footer class="mt-20 border-t border-bordure">
         <div class="conteneur flex flex-col gap-4 py-8 text-sm text-doux sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {profil.nom} · BTS SIO option SLAM
+            © {new Date().getFullYear()} {profil.nom} ·{" "}
+            {lang === "fr" ? "BTS SIO option SLAM" : "BTS SIO (software development)"}
           </p>
           <ul class="flex flex-wrap gap-x-5 gap-y-2">
             <li>
@@ -158,13 +215,13 @@ const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`)
               </a>
             </li>
             <li>
-              <a href={lien("/documents")}>Documents</a>
+              <a href={lienL(lang, "/documents")}>{t.documents}</a>
             </li>
             <li>
-              <a href={lien("/comment-ce-site-est-construit")}>Comment ce site est construit</a>
+              <a href={lienL(lang, "/comment-ce-site-est-construit")}>{t.construction}</a>
             </li>
             <li>
-              <a href={lien("/mentions-legales")}>Mentions légales</a>
+              <a href={lienL(lang, "/mentions-legales")}>{t.mentions}</a>
             </li>
           </ul>
         </div>

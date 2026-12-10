@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import EmailProtege from "../../components/EmailProtege.astro";
+import { profilL } from "../../data/profil";
+import { cheminsLangues, langue } from "../../i18n/langue";
+
+export const getStaticPaths = cheminsLangues;
+const lang = langue(Astro.url);
+const profil = profilL(lang);
+const t = {
+  fr: {
+    titre: "Contact",
+    description:
+      "Contacter Mohamed-Ali Akir, étudiant en BTS SIO SLAM, pour une alternance en développement logiciel, IA ou sécurité applicative.",
+    h1: "Me contacter",
+    email: "E-mail",
+    localisation: "Localisation",
+  },
+  en: {
+    titre: "Contact",
+    description:
+      "Contact Mohamed-Ali Akir, BTS SIO SLAM student, about a work-study position in software development, AI or application security.",
+    h1: "Get in touch",
+    email: "E-mail",
+    localisation: "Location",
+  },
+}[lang];
+---
+
+<Base titre={t.titre} description={t.description}>
+  <section class="conteneur max-w-3xl py-14">
+    <p class="surtitre">{t.titre}</p>
+    <h1 class="mt-2 text-4xl">{t.h1}</h1>
+    <p class="mt-4 text-lg text-doux">{profil.recherche}</p>
+
+    <ul class="mt-10 space-y-4">
+      <li class="carte p-5">
+        <p class="text-sm text-doux">{t.email}</p>
+        <p class="mt-1 text-lg font-semibold">
+          <EmailProtege />
+        </p>
+      </li>
+      <li class="carte p-5">
+        <p class="text-sm text-doux">LinkedIn</p>
+        <p class="mt-1 text-lg font-semibold">
+          <a href={profil.linkedin} rel="noopener noreferrer">
+            linkedin.com/in/mohamed-ali-akir
+          </a>
+        </p>
+      </li>
+      <li class="carte p-5">
+        <p class="text-sm text-doux">GitHub</p>
+        <p class="mt-1 text-lg font-semibold">
+          <a href={profil.github} rel="noopener noreferrer">
+            github.com/mohamed-ali-akir
+          </a>
+        </p>
+      </li>
+      <li class="carte p-5">
+        <p class="text-sm text-doux">{t.localisation}</p>
+        <p class="mt-1 text-lg font-semibold">{profil.ville}</p>
+      </li>
+    </ul>
+  </section>
+</Base>

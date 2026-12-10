@@ -1,55 +1,92 @@
 ---
-import { getCollection } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import CarteProjet from "../../components/CarteProjet.astro";
-import { blocs, competences } from "../../data/competences";
+import Base from "../../../layouts/Base.astro";
+import CarteProjet from "../../../components/CarteProjet.astro";
+import { blocs, competences, courtBloc, libelle } from "../../../data/competences";
+import { projets as lireProjets } from "../../../lib/contenu";
+import { cheminsLangues, comparer, langue } from "../../../i18n/langue";
 
-const projets = (await getCollection("projets")).sort((a, b) => a.data.ordre - b.data.ordre);
-const technos = [...new Set(projets.flatMap((p) => p.data.stack))].sort((a, b) => a.localeCompare(b, "fr"));
+export const getStaticPaths = cheminsLangues;
+const lang = langue(Astro.url);
+const t = {
+  fr: {
+    titre: "Projets",
+    description:
+      "Projets de Mohamed-Ali Akir : applications web, mobiles et de bureau en Laravel, Python, React et Kotlin, filtrables par compétence du BTS SIO.",
+    surtitre: "Réalisations",
+    intro:
+      "projets publics, avec leur code sur GitHub. Filtre-les par bloc, par compétence du référentiel ou par technologie.",
+    filtrer: "Filtrer les projets",
+    bloc: "Bloc",
+    tousBlocs: "Tous les blocs",
+    competence: "Compétence",
+    toutes: "Toutes les compétences",
+    techno: "Technologie",
+    toutesTechnos: "Toutes les technologies",
+    aucun: "Aucun projet ne correspond à ces filtres.",
+  },
+  en: {
+    titre: "Projects",
+    description:
+      "Projects by Mohamed-Ali Akir: web, mobile and desktop applications in Laravel, Python, React and Kotlin, filterable by BTS SIO skill.",
+    surtitre: "Work",
+    intro: "public projects, with their code on GitHub. Filter them by block, by framework skill or by technology.",
+    filtrer: "Filter the projects",
+    bloc: "Block",
+    tousBlocs: "All blocks",
+    competence: "Skill",
+    toutes: "All skills",
+    techno: "Technology",
+    toutesTechnos: "All technologies",
+    aucun: "No project matches these filters.",
+  },
+}[lang];
+
+const projets = await lireProjets(lang);
+const technos = [...new Set(projets.flatMap((p) => p.data.stack))].sort(comparer(lang));
 const utilisees = new Set(projets.flatMap((p) => p.data.competences.map((c) => c.code)));
 ---
 
-<Base
-  titre="Projets"
-  description="Projets de Mohamed-Ali Akir : applications web, mobiles et de bureau en Laravel, Python, React et Kotlin, filtrables par compétence du BTS SIO."
->
+<Base titre={t.titre} description={t.description}>
   <section class="conteneur py-14">
-    <p class="surtitre">Réalisations</p>
-    <h1 class="mt-2 text-4xl">Projets</h1>
+    <p class="surtitre">{t.surtitre}</p>
+    <h1 class="mt-2 text-4xl">{t.titre}</h1>
     <p class="mt-4 max-w-2xl text-doux">
-      {projets.length} projets publics, avec leur code sur GitHub. Filtre-les par bloc, par compétence du référentiel ou
-      par technologie.
+      {projets.length}
+      {t.intro}
     </p>
 
-    <form id="filtres" class="carte mt-8 grid gap-4 p-4 sm:grid-cols-3" aria-label="Filtrer les projets">
+    <form id="filtres" class="carte mt-8 grid gap-4 p-4 sm:grid-cols-3" aria-label={t.filtrer}>
       <label class="flex min-w-0 flex-col gap-1 text-sm font-semibold">
-        Bloc
+        {t.bloc}
         <select name="bloc" class="w-full min-w-0 rounded-lg border border-bordure bg-fond p-2 font-normal">
-          <option value="">Tous les blocs</option>
+          <option value="">{t.tousBlocs}</option>
           {blocs.map((b) => (
-            <option value={b.id}>{b.court}</option>
+            <option value={b.id}>{courtBloc(b, lang)}</option>
           ))}
         </select>
       </label>
       <label class="flex min-w-0 flex-col gap-1 text-sm font-semibold">
-        Compétence
+        {t.competence}
         <select name="competence" class="w-full min-w-0 rounded-lg border border-bordure bg-fond p-2 font-normal">
-          <option value="">Toutes les compétences</option>
+          <option value="">{t.toutes}</option>
           {competences
             .filter((c) => utilisees.has(c.code))
-            .map((c) => (
-              <option value={c.code}>
-                {c.code} · {c.libelle.length > 60 ? `${c.libelle.slice(0, 57)}…` : c.libelle}
-              </option>
-            ))}
+            .map((c) => {
+              const l = libelle(c, lang);
+              return (
+                <option value={c.code}>
+                  {c.code} · {l.length > 60 ? `${l.slice(0, 57)}…` : l}
+                </option>
+              );
+            })}
         </select>
       </label>
       <label class="flex min-w-0 flex-col gap-1 text-sm font-semibold">
-        Technologie
+        {t.techno}
         <select name="techno" class="w-full min-w-0 rounded-lg border border-bordure bg-fond p-2 font-normal">
-          <option value="">Toutes les technologies</option>
-          {technos.map((t) => (
-            <option value={t}>{t}</option>
+          <option value="">{t.toutesTechnos}</option>
+          {technos.map((nom) => (
+            <option value={nom}>{nom}</option>
           ))}
         </select>
       </label>
@@ -64,7 +101,7 @@ const utilisees = new Set(projets.flatMap((p) => p.data.competences.map((c) => c
       ))}
     </ul>
     <p id="aucun-projet" class="mt-6 hidden text-doux">
-      Aucun projet ne correspond à ces filtres.
+      {t.aucun}
     </p>
   </section>
 </Base>
@@ -97,7 +134,10 @@ const utilisees = new Set(projets.flatMap((p) => p.data.competences.map((c) => c
       li.hidden = !ok;
       if (ok) visibles++;
     }
-    statut.textContent = `${visibles} projet${visibles > 1 ? "s" : ""} affiché${visibles > 1 ? "s" : ""} sur ${elements.length}.`;
+    statut.textContent =
+      document.documentElement.lang === "en"
+        ? `${visibles} of ${elements.length} project${elements.length > 1 ? "s" : ""} shown.`
+        : `${visibles} projet${visibles > 1 ? "s" : ""} affiché${visibles > 1 ? "s" : ""} sur ${elements.length}.`;
     aucun.classList.toggle("hidden", visibles > 0);
     const url = new URL(location.href);
     champs.forEach((n, i) => {

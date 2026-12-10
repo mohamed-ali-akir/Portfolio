@@ -1,7 +1,8 @@
 # Portfolio BTS SIO SLAM · Mohamed-Ali Akir
 
 Site personnel publié sur **https://mohamed-ali-akir.github.io/Portfolio/** : projets, grille des compétences du référentiel BTS SIO
-(option SLAM), stages, veille technologique, CV et contact.
+(option SLAM), stages, veille technologique, CV et contact. Version anglaise complète sous
+**https://mohamed-ali-akir.github.io/Portfolio/en/**.
 
 [![Qualité](https://github.com/mohamed-ali-akir/Portfolio/actions/workflows/qualite.yml/badge.svg)](https://github.com/mohamed-ali-akir/Portfolio/actions/workflows/qualite.yml)
 [![Déploiement](https://github.com/mohamed-ali-akir/Portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/mohamed-ali-akir/Portfolio/actions/workflows/deploy.yml)
@@ -46,15 +47,25 @@ compétence inexistant. Le projet apparaît automatiquement dans la liste, les f
 - `competences` : un code (`B1.1` à `B3.5`, voir `src/data/competences.ts`) et **une phrase qui dit en quoi le projet le prouve**.
 - `captures` : images dans `src/assets/projets/<id>/` (converties en WebP au build), avec un texte alternatif.
 - `testsAutomatises` : nombre de tests vérifiable dans le dépôt (sert au compteur de l'accueil).
+- `en` : la traduction anglaise des textes (même nombre d'éléments, une preuve par code de compétence, un texte
+  alternatif par capture). Le build échoue si elle manque ou ne correspond plus au français.
 
 ### Un stage
 
 Même principe dans `src/content/stages/<id>.md`. Après le stage chez Emelista : remplis `poste` et `missions`, déplace
-les codes de `competencesPrevues` vers `competences` (avec une phrase de preuve), et passe `statut` à `termine`.
+les codes de `competencesPrevues` vers `competences` (avec une phrase de preuve), et passe `statut` à `termine`. Fais de
+même dans le bloc `en` (`missions`, `preuves`).
+
+### La version anglaise
+
+Les pages de `src/pages/[...lang]/` sont générées deux fois : en français à la racine, en anglais sous `/en/`. Chaque page
+garde ses textes dans un objet `{ fr, en }` ; la langue se déduit de l'adresse (`src/i18n/langue.ts`). Les textes du
+profil et les libellés des compétences ont leur version anglaise dans `src/data/`. Le tableau de synthèse en PDF et le CV
+en PDF restent en français.
 
 ### Le profil, la photo, le CV
 
-- Textes du profil, frise, langues : `src/data/profil.ts`.
+- Textes du profil, frise, langues : `src/data/profil.ts` (version anglaise dans `profilEn` et `friseEn`).
 - Photo : dépose `src/assets/photo.jpg` (carrée de préférence). Sans photo, les initiales s'affichent.
 - CV : remplace `public/cv.pdf` par une **version sans téléphone ni e-mail** (le CV complet reste pour les
   candidatures directes). `npm run test:pdf` et le déploiement refusent un PDF qui contient des coordonnées.
@@ -64,7 +75,7 @@ les codes de `competencesPrevues` vers `competences` (avec une phrase de preuve)
 Rien n'est affiché sur le site tant que l'information n'existe pas. À ajouter quand ce sera prêt :
 
 - [ ] Missions du stage chez Emelista, après le stage : champ `missions` de `src/content/stages/emelista.md`
-- [ ] Certifications (PIX) : `src/data/profil.ts` et `src/pages/a-propos.astro`
+- [ ] Certifications (PIX) : `src/data/profil.ts` et `src/pages/[...lang]/a-propos.astro`
 - [ ] Photo de profil (`src/assets/photo.jpg`)
 
 Compétence encore sans preuve : **B1.1** (patrimoine informatique), prévue pendant le stage chez Emelista.
@@ -105,9 +116,11 @@ src/
   content/stages/    un fichier Markdown par stage
   content.config.ts  schémas (validation au build)
   data/              profil et compétences du référentiel
-  lib/               grille des preuves, API GitHub, flux RSS de la veille
+  i18n/              langue de la page, liens vers /en/, dates
+  lib/               grille des preuves, projets et stages traduits, API GitHub, flux RSS de la veille
   components/        cartes, badges, grille, galerie, e-mail protégé, thème
-  pages/             une page par route
+  pages/[...lang]/   une page par route, générée en français et en anglais
+  pages/             404 (bilingue) et page d'impression du PDF
 scripts/             captures, PDF, image de partage, vérifications (liens, PDF, CSP, accessibilité)
 ```
 

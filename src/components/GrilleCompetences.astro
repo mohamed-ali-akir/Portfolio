@@ -1,14 +1,37 @@
 ---
-import { lien } from "../lib/url";
 // Grille compétences × réalisations. Une case remplie = un lien vers la preuve, avec sa justification.
-import { blocs, competences } from "../data/competences";
+import { blocs, competences, libelle, nomBloc } from "../data/competences";
+import { langue } from "../i18n/langue";
 import { grille, realisations, nombrePreuves } from "../lib/preuves";
 interface Props {
   impression?: boolean;
 }
 const { impression = false } = Astro.props;
-const colonnes = await realisations();
-const cases = await grille();
+const lang = langue(Astro.url);
+const colonnes = await realisations(lang);
+const cases = await grille(lang);
+const t = {
+  fr: {
+    region: "Grille des compétences (défilement horizontal possible)",
+    legende: "Compétences du référentiel BTS SIO SLAM et réalisations qui les prouvent",
+    competence: "Compétence",
+    aVenir: "à venir",
+    bloc: "Bloc",
+    preuveAVenir: "Preuve à venir",
+    nonMobilisee: "Non mobilisée",
+    prevue: "Prévue",
+  },
+  en: {
+    region: "Skills grid (horizontal scrolling available)",
+    legende: "Skills of the BTS SIO SLAM framework and the work that demonstrates them",
+    competence: "Skill",
+    aVenir: "upcoming",
+    bloc: "Block",
+    preuveAVenir: "Evidence to come",
+    nonMobilisee: "Not used",
+    prevue: "Planned",
+  },
+}[lang];
 const teinte = { B1: "text-b1", B2: "text-b2", B3: "text-b3" } as const;
 ---
 
@@ -19,25 +42,25 @@ const teinte = { B1: "text-b1", B2: "text-b2", B3: "text-b3" } as const;
   ]}
   tabindex={impression ? undefined : 0}
   role={impression ? undefined : "region"}
-  aria-label="Grille des compétences (défilement horizontal possible)"
+  aria-label={t.region}
 >
   <table class="w-full border-collapse text-sm">
-    <caption class="sr-only">Compétences du référentiel BTS SIO SLAM et réalisations qui les prouvent</caption>
+    <caption class="sr-only">{t.legende}</caption>
     <thead>
       <tr class="bg-surface-2">
         <th scope="col" class="sticky left-0 z-10 min-w-44 bg-surface-2 p-2.5 text-left font-semibold">
-          Compétence
+          {t.competence}
         </th>
         {colonnes.map((r) => (
           <th scope="col" class="min-w-24 p-2.5 text-left align-bottom text-xs font-semibold">
             {impression ? (
               r.titre
             ) : (
-              <a href={lien(r.url)} class="text-texte no-underline hover:text-accent">
+              <a href={r.url} class="text-texte no-underline hover:text-accent">
                 {r.titre}
               </a>
             )}
-            {r.aVenir && <span class="mt-1 block text-xs font-normal text-attention">à venir</span>}
+            {r.aVenir && <span class="mt-1 block text-xs font-normal text-attention">{t.aVenir}</span>}
           </th>
         ))}
       </tr>
@@ -53,7 +76,7 @@ const teinte = { B1: "text-b1", B2: "text-b2", B3: "text-b3" } as const;
               teinte[b.id],
             ]}
           >
-            {b.id.replace("B", "Bloc ")} · {b.nom}
+            {b.id.replace("B", `${t.bloc} `)} · {nomBloc(b, lang)}
           </th>
         </tr>
         {competences
@@ -65,10 +88,10 @@ const teinte = { B1: "text-b1", B2: "text-b2", B3: "text-b3" } as const;
               <tr class="border-t border-bordure align-top">
                 <th scope="row" class="sticky left-0 z-10 bg-surface p-2.5 text-left text-sm font-normal">
                   <span class:list={["font-mono text-xs font-bold", teinte[b.id]]}>{c.code}</span>
-                  <span class="block">{c.libelle}</span>
+                  <span class="block">{libelle(c, lang)}</span>
                   {n === 0 && (
                     <span class="mt-1 inline-block rounded bg-attention-pale px-1.5 text-xs font-semibold text-attention">
-                      Preuve à venir
+                      {t.preuveAVenir}
                     </span>
                   )}
                 </th>
@@ -77,13 +100,14 @@ const teinte = { B1: "text-b1", B2: "text-b2", B3: "text-b3" } as const;
                   if (!cell)
                     return (
                       <td class="p-2.5">
-                        <span class="sr-only">Non mobilisée</span>
+                        <span class="sr-only">{t.nonMobilisee}</span>
                       </td>
                     );
                   if (cell.prevue)
                     return (
                       <td class="p-2.5 text-xs text-attention">
-                        <span aria-hidden="true">◌ </span>Prévue
+                        <span aria-hidden="true">◌ </span>
+                        {t.prevue}
                       </td>
                     );
                   return (
@@ -95,7 +119,7 @@ const teinte = { B1: "text-b1", B2: "text-b2", B3: "text-b3" } as const;
                         {impression ? (
                           <span>{cell.preuve}</span>
                         ) : (
-                          <a href={lien(r.url)} class="text-texte no-underline hover:text-accent hover:underline">
+                          <a href={r.url} class="text-texte no-underline hover:text-accent hover:underline">
                             {cell.preuve}
                           </a>
                         )}
