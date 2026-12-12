@@ -65,7 +65,7 @@ en:
     - "Local API protected by a token, checked before reading the request body (16 KB at most), Host header check"
     - "Models saved as JSON rather than pickle, and all external data validated before use"
   qualite:
-    - "321 pytest tests, without network access (Riot responses, LoL client and AI simulated)"
+    - "565 pytest tests, without network access (Riot responses, LoL client and AI simulated)"
     - "mypy in strict mode and ruff"
     - "CI on Python 3.11 and 3.13, tests also on MariaDB and with pinned dependency versions"
     - "Limitations written in the README: what has been verified on real data and what has not yet been"

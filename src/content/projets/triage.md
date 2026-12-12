@@ -104,7 +104,7 @@ en:
     - "Personal data masked before anything is sent to the AI, scheduled purge after 24 months, right to erasure in a single command"
     - "Security log (logins, failures, modified accounts) kept for 180 days, and a command that refuses a misconfigured deployment"
   qualite:
-    - "482 Pest tests (permissions, state machine, simulated AI triage, prompt injection, anonymisation, GDPR purge, mobile API) and 50 Kotlin tests"
+    - "702 Pest test cases (permissions, state machine, simulated AI triage, prompt injection, anonymisation, GDPR purge, mobile API) and 50 Kotlin tests"
     - "GitHub Actions CI on SQLite (PHP 8.3 and 8.4) and MySQL, with PHPStan level 6, Pint, composer audit and npm audit"
     - "On the Android side, CI builds the release version and runs the technician's full journey on an emulator, against the real server"
     - "Known limitations written in the README, including a measured evaluation of AI triage (82% correct categories with keywords, 62 to 63% for two small local models)"

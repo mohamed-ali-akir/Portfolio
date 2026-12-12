@@ -61,7 +61,7 @@ en:
     - "Text inserted with textContent, never innerHTML, against XSS"
     - "No key in the code: GitHub secrets; Discord bot limited to 2 permissions (least privilege)"
   qualite:
-    - "31 unittest tests run before each watch run: if a test fails, nothing is published"
+    - "134 unittest tests run before each watch run: if a test fails, nothing is published"
     - "4 GitHub Actions workflows"
   preuves:
     B1.3: "Public tech watch site and RSS feed that anyone can follow"

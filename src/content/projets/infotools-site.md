@@ -71,7 +71,7 @@ en:
     - "Status and sales representative set by the controller: visitors cannot choose them (mass assignment)"
     - "The site's MySQL account is limited to reading the catalogue and inserting requests and log entries (least privilege)"
   qualite:
-    - "45 Pest tests, 116 assertions, on SQLite and MySQL 8.4; 100% coverage of the app/ folder (requirement: 60%)"
+    - "50 Pest tests, 133 assertions, on SQLite and MySQL 8.4; 100% coverage of the app/ folder (requirement: 60%)"
     - "GitHub Actions CI that connects the site to the real CRM's database and checks that only the site's table is added, plus an installation test on Windows"
     - "Technical and user documentation, security test plan and report, planned and actual Gantt chart, quote and meeting reports"
   captures:

@@ -60,7 +60,7 @@ competences:
   - code: B2.1
     preuve: "Application Laravel complète : Livewire, module Vue 3, API REST"
   - code: B2.2
-    preuve: "Évolutions successives couvertes par plus de 400 tests et une CI"
+    preuve: "Évolutions successives couvertes par plus de 500 tests et une CI"
   - code: B2.3
     preuve: "Modèle relationnel avec contraintes d'unicité, migrations, MariaDB et SQLite"
   - code: B3.1
@@ -95,7 +95,7 @@ en:
     - "Demo account protected against any sending by 4 independent locks, reset every night"
     - "CSRF protection, hashed passwords, two-factor authentication and passkeys (Fortify)"
   qualite:
-    - "491 Pest tests, including 68 security tests (Gmail, AI and DNS simulated)"
+    - "538 Pest tests, including 68 security tests (Gmail, AI and DNS simulated)"
     - "PHPStan and Pint"
     - "GitHub Actions CI on SQLite and MariaDB, automatic deployment to alwaysdata"
   captures:
@@ -110,7 +110,7 @@ en:
     B1.4: "Project carried out from needs analysis to deployment, with documented technical choices"
     B1.5: "Put into production at alwaysdata with automatic deployment"
     B2.1: "Complete Laravel application: Livewire, Vue 3 module, REST API"
-    B2.2: "Successive changes covered by more than 400 tests and CI"
+    B2.2: "Successive changes covered by more than 500 tests and CI"
     B2.3: "Relational model with uniqueness constraints, migrations, MariaDB and SQLite"
     B3.1: "Data isolated per user, Gmail password encrypted, replies anonymised before the AI"
     B3.4: "OWASP Top 10 audit rated with CVSS 3.1 and DevSecOps pipeline (Semgrep, OWASP ZAP, Gitleaks)"

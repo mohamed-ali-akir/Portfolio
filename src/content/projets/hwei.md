@@ -63,7 +63,7 @@ en:
     - "PC actions re-checked against a local allowlist and launched without a command interpreter"
     - "API listening only locally, with a token compared in constant time; Google token encrypted with AES-256-GCM"
   qualite:
-    - "135 JUnit tests (on a real embedded PostgreSQL), 54 Vitest tests, 67 Rust tests and 14 Swift tests"
+    - "206 JUnit tests (on a real embedded PostgreSQL), 67 Vitest tests, 71 Rust tests and 23 Swift tests"
     - "GitHub Actions CI for the backend, the PC app and the iPhone app, Dependabot"
     - "Known limitations written in the README"
   preuves:

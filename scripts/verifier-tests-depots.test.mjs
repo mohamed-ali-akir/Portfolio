@@ -1,6 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lireEntete, remplacerTests, total } from "./verifier-tests-depots.mjs";
+import { lireEntete, nombresSansTraduction, remplacerTests, total } from "./verifier-tests-depots.mjs";
+
+test("nombresSansTraduction signale un nombre anglais périmé", () => {
+  const md =
+    '---\nrealisations:\n  - "565 tests pytest"\nen:\n  realisations:\n    - "321 pytest tests"\n    - "565 pytest tests"\n---';
+  assert.deepEqual(nombresSansTraduction(md), ["321"]);
+  assert.deepEqual(nombresSansTraduction('---\n  - "12 tests"\n---'), []);
+});
 
 test("additionne un nombre par motif", () => {
   const readme = "**134 tests Python** et **10 tests Node**";

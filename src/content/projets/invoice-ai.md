@@ -76,7 +76,7 @@ en:
     - "Uploaded files checked: extension, first bytes, 25 MB and 50 pages at most, bounded pixel count, time limit for Tesseract"
     - "Everything runs locally and only on synthetic invoices: no real data in the repository"
   qualite:
-    - "235 pytest tests, without Ollama: a fake extractor reads the ground truth"
+    - "pytest tests without Ollama: a fake extractor reads the ground truth"
     - "mypy in strict mode, ruff and import-linter, run by GitHub Actions CI"
     - "README that states “not ready for production” and an audit report listing the open limitations"
   captures:

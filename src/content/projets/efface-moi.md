@@ -69,7 +69,7 @@ en:
     - "Privacy by design: data export in JSON, cascading account deletion, automatic purge after 12 months"
     - "Sanctum authentication in SPA mode (cookies and CSRF)"
   qualite:
-    - "279 Pest tests on the server side and 41 Vitest tests on the interface side, without network access"
+    - "442 Pest tests on the server side and 146 Vitest tests on the interface side, without network access"
     - "Larastan level 6, Pint, ESLint, strict TypeScript"
     - "GitHub Actions CI on SQLite and MySQL 8.4"
   video: "Demo: entering the address, organisation detected, letter generated, sending, deadline exceeded, follow-up and CNIL complaint file"

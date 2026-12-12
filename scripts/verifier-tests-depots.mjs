@@ -57,6 +57,15 @@ export function remplacerTests(texte, nombre) {
   return texte.replace(/^testsAutomatises: \d+$/m, `testsAutomatises: ${nombre}`);
 }
 
+/** Nombres de tests cités dans la partie anglaise (après « en: ») absents de la partie française. */
+export function nombresSansTraduction(texte) {
+  const coupure = texte.search(/^en:$/m);
+  if (coupure < 0) return [];
+  const francais = new Set(texte.slice(0, coupure).match(/\d+/g) ?? []);
+  const anglais = [...texte.slice(coupure).matchAll(/(\d+) (?:[A-Za-z]+ ){0,2}tests?\b/g)].map((m) => m[1]);
+  return anglais.filter((n) => !francais.has(n));
+}
+
 async function lireDepot(depot, fichier) {
   const url = `https://raw.githubusercontent.com/${PROPRIETAIRE}/${depot}/HEAD/${fichier}`;
   const reponse = await fetch(url);
@@ -71,6 +80,8 @@ async function main() {
     const chemin = join(DOSSIER, nom);
     const texte = await readFile(chemin, "utf8");
     const { depot, tests } = lireEntete(texte);
+    for (const n of nombresSansTraduction(texte))
+      ecarts.push(`${nom} : ${n} tests en anglais, absent du texte français`);
     if (tests === undefined) continue;
     const source = SOURCES[depot];
     if (!source) {

@@ -58,7 +58,7 @@ en:
     - "Containerised application, Azure infrastructure described in Terraform with OIDC authentication, no secret stored in GitHub"
     - "Decisions and rejected alternatives documented one by one"
   qualite:
-    - "More than 200 pytest tests (98.7% coverage, threshold set at 80%) and 30 Vitest tests"
+    - "283 pytest tests (98.7% coverage, threshold set at 80%) and 30 Vitest tests"
     - "mypy in strict mode, strict TypeScript, ruff and eslint"
     - "GitHub Actions CI on every pull request: tests, terraform validate and Docker image builds"
     - "Limitations written in the README, including the fact that the gain over the order sequence is an upper bound"

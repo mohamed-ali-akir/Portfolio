@@ -80,7 +80,7 @@ en:
     - "Rate limiting: 5 login attempts per minute per username, 60 API requests per minute"
     - "HTTP security headers (CSP, HSTS, X-Frame-Options), “secure” session cookie in production"
   qualite:
-    - "126 Pest tests: permissions (IDOR), validation (SQL and LDAP injection, XSS), rate limiting, CSRF, tokens, audit log"
+    - "139 Pest tests: permissions (IDOR), validation (SQL and LDAP injection, XSS), rate limiting, CSRF, tokens, audit log"
     - "100% coverage of the API scope set by the specification (requirement: 60%)"
     - "GitHub Actions CI on SQLite and MySQL 8, with composer audit and Pint"
     - "Screen-by-screen user documentation, technical documentation and security test execution report"
