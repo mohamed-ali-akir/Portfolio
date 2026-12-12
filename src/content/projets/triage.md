@@ -41,11 +41,11 @@ securite:
   - "Données personnelles masquées avant tout envoi à l'IA, purge planifiée après 24 mois, droit à l'effacement en une commande"
   - "Journal de sécurité (connexions, échecs, comptes modifiés) conservé 180 jours, et commande qui refuse un déploiement mal configuré"
 qualite:
-  - "482 tests Pest (droits, machine à états, tri par IA simulé, injection de prompt, anonymisation, purge RGPD, API mobile) et 50 tests Kotlin"
+  - "702 cas de test Pest (droits, machine à états, tri par IA simulé, injection de prompt, anonymisation, purge RGPD, API mobile) et 50 tests Kotlin"
   - "CI GitHub Actions sur SQLite (PHP 8.3 et 8.4) et MySQL, avec PHPStan niveau 6, Pint, composer audit et npm audit"
   - "Côté Android, la CI compile la version publiée et joue le parcours complet du technicien sur un émulateur, face au vrai serveur"
   - "Limites connues écrites dans le README, dont une évaluation chiffrée du tri par IA (82 % de bonnes catégories par mots-clés, 62 à 63 % pour deux petits modèles locaux)"
-testsAutomatises: 532
+testsAutomatises: 702
 depot: triage
 liens:
   code: https://github.com/mohamed-ali-akir/triage

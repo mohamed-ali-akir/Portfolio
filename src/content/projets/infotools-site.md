@@ -22,10 +22,10 @@ securite:
   - "Statut et commercial imposés par le contrôleur : le visiteur ne peut pas les choisir (affectation de masse)"
   - "Compte MySQL du site limité à la lecture du catalogue et à l'insertion des demandes et du journal (moindre privilège)"
 qualite:
-  - "45 tests Pest, 116 assertions, sur SQLite et MySQL 8.4 ; couverture de 100 % du dossier app/ (exigence : 60 %)"
+  - "50 tests Pest, 133 assertions, sur SQLite et MySQL 8.4 ; couverture de 100 % du dossier app/ (exigence : 60 %)"
   - "CI GitHub Actions qui branche le site sur la base du vrai CRM et vérifie que seule la table du site est ajoutée, plus un test d'installation sous Windows"
   - "Documentation technique et utilisateur, plan et rapport de tests de sécurité, Gantt prévisionnel et réel, devis et comptes rendus de réunions"
-testsAutomatises: 45
+testsAutomatises: 50
 depot: InfotoolsSite
 liens:
   code: https://github.com/mohamed-ali-akir/InfotoolsSite

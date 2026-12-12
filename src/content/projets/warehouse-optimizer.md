@@ -18,11 +18,11 @@ choixTechniques:
   - "Application conteneurisée, infrastructure Azure décrite en Terraform avec authentification OIDC, sans secret stocké dans GitHub"
   - "Décisions et alternatives écartées documentées une par une"
 qualite:
-  - "Plus de 200 tests pytest (98,7 % de couverture, seuil imposé à 80 %) et 30 tests Vitest"
+  - "283 tests pytest (98,7 % de couverture, seuil imposé à 80 %) et 30 tests Vitest"
   - "mypy en mode strict, TypeScript strict, ruff et eslint"
   - "CI GitHub Actions à chaque pull request : tests, terraform validate et construction des images Docker"
   - "Limites écrites dans le README, dont le fait que le gain face à l'ordre de la commande est un majorant"
-testsAutomatises: 236
+testsAutomatises: 313
 depot: Warehouse-Optimizer
 liens:
   code: https://github.com/mohamed-ali-akir/Warehouse-Optimizer
