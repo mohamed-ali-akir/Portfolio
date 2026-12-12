@@ -21,9 +21,9 @@ securite:
   - "Texte inséré avec textContent, jamais innerHTML, contre les failles XSS"
   - "Aucune clé dans le code : secrets GitHub ; bot Discord limité à 2 droits (moindre privilège)"
 qualite:
-  - "31 tests unittest lancés avant chaque veille : si un test échoue, rien n'est publié"
+  - "134 tests unittest lancés avant chaque veille : si un test échoue, rien n'est publié"
   - "4 workflows GitHub Actions"
-testsAutomatises: 31
+testsAutomatises: 144
 depot: veille-ia
 liens:
   site: https://mohamed-ali-akir.github.io/veille-ia/
@@ -61,7 +61,7 @@ en:
     - "Text inserted with textContent, never innerHTML, against XSS"
     - "No key in the code: GitHub secrets; Discord bot limited to 2 permissions (least privilege)"
   qualite:
-    - "31 unittest tests run before each watch run: if a test fails, nothing is published"
+    - "134 unittest tests run before each watch run: if a test fails, nothing is published"
     - "4 GitHub Actions workflows"
   preuves:
     B1.3: "Public tech watch site and RSS feed that anyone can follow"

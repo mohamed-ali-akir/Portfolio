@@ -38,6 +38,8 @@ jobs:
         run: npm run test:pdf
       - name: Tests des scripts
         run: npm run test:scripts
+      - name: Nombres de tests cités par les dépôts
+        run: npm run test:chiffres
       - name: Liens internes
         run: npm run test:liens
       - name: Politique de sécurité du contenu (CSP)

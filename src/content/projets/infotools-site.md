@@ -22,10 +22,10 @@ securite:
   - "Statut et commercial imposés par le contrôleur : le visiteur ne peut pas les choisir (affectation de masse)"
   - "Compte MySQL du site limité à la lecture du catalogue et à l'insertion des demandes et du journal (moindre privilège)"
 qualite:
-  - "45 tests Pest, 116 assertions, sur SQLite et MySQL 8.4 ; couverture de 100 % du dossier app/ (exigence : 60 %)"
+  - "50 tests Pest, 133 assertions, sur SQLite et MySQL 8.4 ; couverture de 100 % du dossier app/ (exigence : 60 %)"
   - "CI GitHub Actions qui branche le site sur la base du vrai CRM et vérifie que seule la table du site est ajoutée, plus un test d'installation sous Windows"
   - "Documentation technique et utilisateur, plan et rapport de tests de sécurité, Gantt prévisionnel et réel, devis et comptes rendus de réunions"
-testsAutomatises: 45
+testsAutomatises: 50
 depot: InfotoolsSite
 liens:
   code: https://github.com/mohamed-ali-akir/InfotoolsSite
@@ -71,7 +71,7 @@ en:
     - "Status and sales representative set by the controller: visitors cannot choose them (mass assignment)"
     - "The site's MySQL account is limited to reading the catalogue and inserting requests and log entries (least privilege)"
   qualite:
-    - "45 Pest tests, 116 assertions, on SQLite and MySQL 8.4; 100% coverage of the app/ folder (requirement: 60%)"
+    - "50 Pest tests, 133 assertions, on SQLite and MySQL 8.4; 100% coverage of the app/ folder (requirement: 60%)"
     - "GitHub Actions CI that connects the site to the real CRM's database and checks that only the site's table is added, plus an installation test on Windows"
     - "Technical and user documentation, security test plan and report, planned and actual Gantt chart, quote and meeting reports"
   captures:

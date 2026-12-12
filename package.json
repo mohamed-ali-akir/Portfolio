@@ -15,11 +15,12 @@
     "pdf": "node scripts/generer-pdf.mjs",
     "test:a11y": "node scripts/verifier-accessibilite.mjs",
     "test:liens": "node scripts/verifier-liens.mjs",
+    "test:chiffres": "node scripts/verifier-tests-depots.mjs",
     "test:scripts": "node --test scripts/*.test.mjs",
     "test:pdf": "node scripts/verifier-pdf.mjs",
     "test:csp": "node scripts/verifier-csp.mjs",
     "og": "node scripts/generer-og.mjs",
-    "verifier": "npm run check && npm run lint && npm run build && npm run pdf && npm run test:pdf && npm run test:scripts && npm run test:liens && npm run test:csp && npm run test:a11y",
+    "verifier": "npm run check && npm run lint && npm run build && npm run pdf && npm run test:pdf && npm run test:scripts && npm run test:chiffres && npm run test:liens && npm run test:csp && npm run test:a11y",
     "test:liens:externes": "node scripts/verifier-liens.mjs --externe"
   },
   "dependencies": {

@@ -24,11 +24,11 @@ securite:
   - "API locale protégée par jeton, vérifié avant de lire le corps de la requête (16 Ko au plus), contrôle de l'en-tête Host"
   - "Modèles enregistrés en JSON plutôt qu'en pickle, et toute donnée venue de l'extérieur validée avant usage"
 qualite:
-  - "321 tests pytest, sans accès au réseau (réponses de Riot, client LoL et IA simulés)"
+  - "565 tests pytest, sans accès au réseau (réponses de Riot, client LoL et IA simulés)"
   - "mypy en mode strict et ruff"
   - "CI sur Python 3.11 et 3.13, tests aussi sur MariaDB et avec les versions figées des dépendances"
   - "Limites écrites dans le README : ce qui a été vérifié sur de vraies données et ce qui ne l'a pas encore été"
-testsAutomatises: 321
+testsAutomatises: 565
 depot: lol-coach-ia
 liens:
   code: https://github.com/mohamed-ali-akir/lol-coach-ia
@@ -65,7 +65,7 @@ en:
     - "Local API protected by a token, checked before reading the request body (16 KB at most), Host header check"
     - "Models saved as JSON rather than pickle, and all external data validated before use"
   qualite:
-    - "321 pytest tests, without network access (Riot responses, LoL client and AI simulated)"
+    - "565 pytest tests, without network access (Riot responses, LoL client and AI simulated)"
     - "mypy in strict mode and ruff"
     - "CI on Python 3.11 and 3.13, tests also on MariaDB and with pinned dependency versions"
     - "Limitations written in the README: what has been verified on real data and what has not yet been"
