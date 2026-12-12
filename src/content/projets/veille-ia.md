@@ -21,9 +21,9 @@ securite:
   - "Texte inséré avec textContent, jamais innerHTML, contre les failles XSS"
   - "Aucune clé dans le code : secrets GitHub ; bot Discord limité à 2 droits (moindre privilège)"
 qualite:
-  - "31 tests unittest lancés avant chaque veille : si un test échoue, rien n'est publié"
+  - "134 tests unittest lancés avant chaque veille : si un test échoue, rien n'est publié"
   - "4 workflows GitHub Actions"
-testsAutomatises: 31
+testsAutomatises: 144
 depot: veille-ia
 liens:
   site: https://mohamed-ali-akir.github.io/veille-ia/

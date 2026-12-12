@@ -22,10 +22,10 @@ securite:
   - "Privacy by design : export des données en JSON, suppression du compte en cascade, purge automatique après 12 mois"
   - "Authentification Sanctum en mode SPA (cookies et CSRF)"
 qualite:
-  - "279 tests Pest côté serveur et 41 tests Vitest côté interface, sans accès au réseau"
+  - "442 tests Pest côté serveur et 146 tests Vitest côté interface, sans accès au réseau"
   - "Larastan niveau 6, Pint, ESLint, TypeScript strict"
   - "CI GitHub Actions sur SQLite et MySQL 8.4"
-testsAutomatises: 320
+testsAutomatises: 588
 depot: efface-moi
 liens:
   code: https://github.com/mohamed-ali-akir/efface-moi
@@ -48,7 +48,7 @@ competences:
   - code: B3.4
     preuve: "Protection SSRF et confidentialité des données (purge, suppression en cascade)"
   - code: B3.5
-    preuve: "Sanctum SPA avec CSRF, autorisation OAuth minimale, analyse statique et 320 tests"
+    preuve: "Sanctum SPA avec CSRF, autorisation OAuth minimale, analyse statique et 588 tests"
 en:
   type: Project carried out as part of the BTS SIO SLAM
   resume: Full-stack web application that helps a person get their personal data published online deleted, based on the GDPR.
@@ -80,5 +80,5 @@ en:
     B2.3: "Business state machine and timestamped history on MySQL"
     B3.1: "Application dedicated to the right to erasure, designed with privacy by design"
     B3.4: "SSRF protection and data confidentiality (purge, cascading deletion)"
-    B3.5: "Sanctum SPA with CSRF, minimal OAuth permission, static analysis and 320 tests"
+    B3.5: "Sanctum SPA with CSRF, minimal OAuth permission, static analysis and 588 tests"
 ---

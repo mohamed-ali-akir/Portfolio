@@ -25,10 +25,10 @@ securite:
   - "Actions PC revérifiées contre une liste blanche locale et lancées sans interpréteur de commandes"
   - "API qui n'écoute qu'en local avec un jeton comparé en temps constant ; jeton Google chiffré en AES-256-GCM"
 qualite:
-  - "135 tests JUnit (sur un vrai PostgreSQL embarqué), 54 tests Vitest, 67 tests Rust et 14 tests Swift"
+  - "206 tests JUnit (sur un vrai PostgreSQL embarqué), 67 tests Vitest, 71 tests Rust et 23 tests Swift"
   - "CI GitHub Actions pour le backend, l'application PC et l'application iPhone, Dependabot"
   - "Limites connues écrites dans le README"
-testsAutomatises: 270
+testsAutomatises: 367
 depot: hwei
 liens:
   code: https://github.com/mohamed-ali-akir/hwei

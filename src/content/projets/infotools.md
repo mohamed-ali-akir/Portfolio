@@ -23,11 +23,11 @@ securite:
   - "Limitation de débit : 5 essais de connexion par minute pour un identifiant, 60 requêtes d'API par minute"
   - "En-têtes HTTP de sécurité (CSP, HSTS, X-Frame-Options), cookie de session « secure » en production"
 qualite:
-  - "126 tests Pest : droits (IDOR), validation (injections SQL et LDAP, XSS), limitation de débit, CSRF, jetons, journal d'audit"
+  - "139 tests Pest : droits (IDOR), validation (injections SQL et LDAP, XSS), limitation de débit, CSRF, jetons, journal d'audit"
   - "Couverture de 100 % sur le périmètre API fixé par le cahier des charges (exigence : 60 %)"
   - "CI GitHub Actions sur SQLite et MySQL 8, avec composer audit et Pint"
   - "Documentation utilisateur écran par écran, documentation technique et rapport d'exécution des tests de sécurité"
-testsAutomatises: 126
+testsAutomatises: 139
 depot: infotools
 liens:
   code: https://github.com/mohamed-ali-akir/infotools

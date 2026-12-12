@@ -29,10 +29,10 @@ securite:
   - "Compte démo protégé par 4 verrous indépendants contre tout envoi, remis à zéro chaque nuit"
   - "Protection CSRF, mots de passe hachés, double authentification et clés d'accès (Fortify)"
 qualite:
-  - "491 tests Pest, dont 68 de sécurité (Gmail, IA et DNS simulés)"
+  - "538 tests Pest, dont 68 de sécurité (Gmail, IA et DNS simulés)"
   - "PHPStan et Pint"
   - "CI GitHub Actions sur SQLite et MariaDB, déploiement automatique chez alwaysdata"
-testsAutomatises: 491
+testsAutomatises: 538
 depot: stagepilot
 liens:
   demo: https://akir.alwaysdata.net

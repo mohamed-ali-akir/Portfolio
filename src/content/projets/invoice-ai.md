@@ -26,10 +26,9 @@ securite:
   - "Fichiers déposés contrôlés : extension, premiers octets, 25 Mo et 50 pages au plus, nombre de pixels borné, délai maximal pour Tesseract"
   - "Tout tourne en local et uniquement sur des factures synthétiques : aucune donnée réelle dans le dépôt"
 qualite:
-  - "235 tests pytest, sans Ollama : un extracteur factice lit la vérité terrain"
+  - "Tests pytest sans Ollama : un extracteur factice lit la vérité terrain"
   - "mypy en mode strict, ruff et import-linter, lancés par la CI GitHub Actions"
   - "README qui annonce « pas prêt pour la production » et rapport d'audit qui liste les limites ouvertes"
-testsAutomatises: 235
 depot: invoice-ai
 liens:
   code: https://github.com/mohamed-ali-akir/invoice-ai
